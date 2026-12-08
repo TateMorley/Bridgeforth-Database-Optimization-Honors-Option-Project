@@ -4,3 +4,7 @@ __pycache__/
 .env
 # raw results ARE committed; only local scratch is ignored
 results/scratch/
+docs/pc-setup.md
+# WSL settings live in C:\Users\<you>\.wslconfig, never in the repo
+.wslconfig
+projec-idea-notes.md
