@@ -59,7 +59,7 @@ knobs differ between tiers, a gap between tiers reflects the whole profile, not 
   because the force option overwrites them.
 
 ## Method
-1. Run each tier's `00-default` first. It is that tier's control. The old baseline is not used.
+1. Run each tier's `00-default` first. It is that tier's control.
 2. Make 8 attempts per tier, one after another, each chosen from the results so far.
 3. Every attempt file lists all 10 knobs. Review each one, and state a prediction and a reason
    before running. `run_tier.py` refuses to run if either is blank.
@@ -97,8 +97,7 @@ Tested in a cloud Linux sandbox with Postgres 16:
 Not yet tested: WSL setup, the real CPU and memory caps, and `run_tier.py` driving WSL from
 Windows. The smoke tests in `docs/pc-setup.md` cover these.
 
-Next: check out branch `honors-tier-study` on the PC, set up, smoke test, review, then create
-the new repository.
+Next: set up the PC, smoke test, then run each tier's default.
 
 ## How the code works
 | Code | What happens under the hood |
@@ -109,4 +108,4 @@ the new repository.
 | `loadgen/bench.py` | Restores identical data for each trial, warms up, measures, saves results |
 | `loadgen/workload.py` | The simulated app and its SQL, including the memory-heavy `season_report` |
 | `report/collect.py` | Gathers all runs into one CSV and charts |
-| `db/setup.py` | Creates the role, database and schema; `--skip-config` leaves server settings alone |
+| `db/setup.py` | Creates the role, database and schema; never touches server settings |

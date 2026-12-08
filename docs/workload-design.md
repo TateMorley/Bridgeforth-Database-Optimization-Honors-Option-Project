@@ -86,23 +86,18 @@ show how contention on hot inventory rows changes as the distribution flattens.
 3. Steady-state measurement window (default 5 min).
 4. Repeat for at least 5 trials; report median and spread (min-max or IQR) of each percentile.
 5. A configuration change is accepted as "better" only if the improvement exceeds the
-   trial-to-trial spread of the baseline.
+   trial-to-trial spread of the default run.
 6. Save raw per-request output and `pg_stat_statements` snapshot into `results/<experiment>/`.
 
 ## 7. Environment
 
-> Dec 5: the tier study replaces the single native Windows setup described below. See
-> `docs/tier-study-plan.md`.
+The benchmark environment is the four-tier setup in `docs/tier-study-plan.md`: PostgreSQL 16
+in Ubuntu with per-tier CPU and memory limits, and the load generator on the host.
 
-- PostgreSQL 16 installed directly on the benchmark PC (no Docker), so the database gets the
-  whole machine and the hardware is simple to report. Config is `postgres/postgresql.conf`,
-  applied with `ALTER SYSTEM` by `db/setup.py`; every run saves the live non-default settings.
-- Every run records the host's CPU model, logical core count, RAM, OS, and Postgres version in
-  `results/<name>/run.json`, so each number can be traced to the machine that produced it.
-- Load generator and DB share the machine, which adds noise: nothing else runs during a
-  benchmark, and the baseline's trial-to-trial spread is checked before tuning starts.
-- The committed memory settings (shared_buffers 512MB, effective_cache_size 1GB) are a
-  deliberately modest baseline; raising them to fit the PC is itself a config experiment.
+- Every run records the host's CPU model, logical core count, RAM, OS and Postgres version, and
+  the live non-default settings, in `results/<name>/run.json`.
+- Nothing else runs during a benchmark, and trial-to-trial spread is checked before trusting
+  a difference.
 - Language: Python (asyncio + asyncpg) for the generators and harness.
 
 ## 8. Planted pathologies (initial list for the catalog)

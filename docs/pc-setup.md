@@ -1,12 +1,10 @@
 # Setting up the PC
 
-## Get the code onto the PC
-```powershell
-cd C:\Users\Tatem\Documents\Senior_year
-git fetch origin
-git switch honors-tier-study
-cd projects\honors-option
-```
+## Where to run commands
+Run everything from the repository folder, for example
+`C:\Users\Tatem\Documents\honors_option\Bridgeforth-Database-Optimization-Honors-Option-Project`.
+In Ubuntu that folder is
+`/mnt/c/Users/Tatem/Documents/honors_option/Bridgeforth-Database-Optimization-Honors-Option-Project`.
 You also need Python on Windows. Review `docs/tier-study-plan.md` before running anything.
 
 ## Install and load
@@ -29,9 +27,8 @@ Windows, outside those caps. Run commands from this folder.
 5. PowerShell:
    ```powershell
    python -m pip install -r loadgen/requirements.txt
-   python db/setup.py --admin-password password --host 127.0.0.1 --port 5433 --skip-config
+   python db/setup.py --admin-password password
    ```
-   Ignore the "next:" line it prints and use step 6.
 6. PowerShell:
    ```powershell
    $db = "postgresql://concessions:concessions@127.0.0.1:5433/concessions"

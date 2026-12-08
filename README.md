@@ -22,8 +22,6 @@ tuned through documented experiments.
 | `loadgen/` | Open-loop load generator and benchmark harness |
 | `report/collect.py` | Results table (CSV) and charts |
 | `results/tiers/` | Tier study results |
-| `results/baseline/`, `results/smoke/`, `results/preview-cloud-1x/` | Earlier runs, not comparable with the tier study |
-| `postgres/`, `experiments/`, `docs/experiments/` | Earlier single-machine setup and template |
 
 ## How a run works
 

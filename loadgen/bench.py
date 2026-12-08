@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Benchmark harness: runs repeated, reset-to-identical trials and records everything.
 
-    # the baseline: 5 trials at 1x and 10x real halftime load
-    python loadgen/bench.py --name baseline --load 1,10
+    # 5 trials at 1x and 10x real halftime load
+    python loadgen/bench.py --name my-run --load 1,10
 
-    # an experiment: same thing, with a schema change applied to each fresh copy
-    python loadgen/bench.py --name exp01-fk-indexes --load 1,10 --apply experiments/exp01.sql
+    # same thing, with a schema change applied to each fresh copy
+    python loadgen/bench.py --name my-run-2 --load 1,10 --apply change.sql
 
     # compare them
-    python loadgen/compare.py results/baseline results/exp01-fk-indexes
+    python loadgen/compare.py results/my-run results/my-run-2
 
 Each trial:
   1. drops the bench database and re-creates it from the snapshot (prepare.py), so every

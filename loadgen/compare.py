@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Before/after comparison of two bench.py runs.
 
-    python loadgen/compare.py results/baseline results/exp01-fk-indexes
-    python loadgen/compare.py results/baseline results/exp01-fk-indexes --metric p95 --out docs/experiments/exp01-table.md
+    python loadgen/compare.py results/tiers/tier4-00-default results/tiers/tier4-01-name
+    python loadgen/compare.py results/tiers/tier4-00-default results/tiers/tier4-01-name --metric p95 --out table.md
 
 Verdict rule (docs/workload-design.md section 6): a change counts as better only if it beats
 the trial-to-trial spread. Concretely:

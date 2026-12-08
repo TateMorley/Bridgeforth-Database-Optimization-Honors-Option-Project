@@ -1,21 +1,11 @@
 #!/usr/bin/env python3
-"""One-time setup of a local PostgreSQL 16 server for this project (replaces Docker).
+"""Create the concessions role, database and schema on a running PostgreSQL server.
 
-    python db/setup.py --admin-password <the password you chose when installing Postgres>
+    python db/setup.py --admin-password password --host 127.0.0.1 --port 5433
 
-What it does:
-  1. applies every setting in postgres/postgresql.conf with ALTER SYSTEM, so the committed file
-     is the single source of truth for the server's configuration
-  2. creates the role "concessions" (password "concessions") and the database "concessions"
-  3. runs db/migrations/*.sql in filename order
-
-Then restart the PostgreSQL service once, because shared_buffers and
-shared_preload_libraries (pg_stat_statements) only take effect after a restart:
-
-    Windows:  Services app -> "postgresql-x64-16" -> Restart
-              (or, in an Administrator PowerShell:  Restart-Service postgresql-x64-16)
-
-Re-running is safe. Use --reset to drop and recreate the database (all data is lost).
+Server settings are NOT touched here: the tier study applies them from tiers/ and attempts/
+through scripts/wsl_apply.py. Re-running is safe. Use --reset to drop and recreate the
+database (all data is lost).
 """
 from __future__ import annotations
 
@@ -28,19 +18,7 @@ from pathlib import Path
 import asyncpg
 
 ROOT = Path(__file__).resolve().parent.parent
-CONF = ROOT / "postgres" / "postgresql.conf"
 MIGRATIONS = ROOT / "db" / "migrations"
-SKIP = {"listen_addresses"}  # leave network exposure to the installer's default (localhost)
-
-
-def read_conf() -> list[tuple[str, str]]:
-    out = []
-    for line in CONF.read_text().splitlines():
-        line = line.split("#", 1)[0].strip()
-        m = re.match(r"^([a-z_.]+)\s*=\s*(.+)$", line)
-        if m and m.group(1) not in SKIP:
-            out.append((m.group(1), m.group(2).strip().strip("'")))
-    return out
 
 
 async def main_async(a):
@@ -53,13 +31,6 @@ async def main_async(a):
         if major != 16:
             print(f"note: server is PostgreSQL {major}; the project was designed on 16, which is fine")
         a.major = major
-
-        if not a.skip_config:
-            print("applying postgres/postgresql.conf:")
-        for name, value in ([] if a.skip_config else read_conf()):
-            await admin.execute(f"ALTER SYSTEM SET {name} = '{value}'")
-            print(f"  {name} = {value}")
-        await admin.execute("SELECT pg_reload_conf()")
 
         if not await admin.fetchval("SELECT 1 FROM pg_roles WHERE rolname = 'concessions'"):
             # superuser so the harness can create/drop the per-trial databases
@@ -79,8 +50,6 @@ async def main_async(a):
             fresh = True
         else:
             fresh = False
-        pending = await admin.fetch(
-            "SELECT name, setting, pending_restart FROM pg_settings WHERE pending_restart")
     finally:
         await admin.close()
 
@@ -96,22 +65,15 @@ async def main_async(a):
     else:
         print("database concessions already exists; migrations skipped (use --reset to rebuild)")
 
-    if pending:
-        print("\nRESTART POSTGRES NOW so these take effect: "
-              + ", ".join(r["name"] for r in pending))
-        print(f"  Windows (Administrator PowerShell): Restart-Service postgresql-x64-{a.major}")
-        print("  or: Services app -> postgresql-x64-%d -> Restart" % a.major)
-    print("\nnext: python datagen/generate.py --scale 1.0 --truncate")
+    print("\nnext: load data with datagen/generate.py (see docs/pc-setup.md)")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--admin-password", required=True, help="password of the 'postgres' superuser from install")
     p.add_argument("--admin-user", default="postgres")
-    p.add_argument("--host", default="localhost")
-    p.add_argument("--port", type=int, default=5432)
-    p.add_argument("--skip-config", action="store_true",
-                   help="create role, database and schema only (tier study: settings come from tiers/)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=5433)
     p.add_argument("--reset", action="store_true", help="drop and recreate the concessions database")
     a = p.parse_args()
     try:
