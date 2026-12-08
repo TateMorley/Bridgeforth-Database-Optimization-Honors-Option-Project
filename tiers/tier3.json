@@ -1,0 +1,10 @@
+{
+  "cpu_quota_percent": 300,
+  "memory_max": "3G",
+  "settings": {
+    "shared_buffers": "768MB",
+    "effective_cache_size": "2GB",
+    "maintenance_work_mem": "256MB",
+    "max_parallel_workers": 3
+  }
+}

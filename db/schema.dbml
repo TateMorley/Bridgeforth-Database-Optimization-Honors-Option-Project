@@ -1,0 +1,166 @@
+// Concessions ordering schema, JMU Bridgeforth Stadium.
+// Mirrors db/migrations/001_schema.sql (tables) and 002_order_status_rules.sql (triggers).
+// Paste into https://dbdiagram.io/d to see the diagram.
+//
+// Baseline indexing is deliberately lean: only primary keys and UNIQUE columns are indexed.
+// Foreign key columns have NO index (Postgres does not create them automatically).
+// Index selection is tuning experiment #1.
+
+Project concessions {
+  database_type: 'PostgreSQL'
+  Note: '''
+    Stadium concessions ordering: walk-up and mobile orders, raw vs finished inventory,
+    order lifecycle (placed > preparing > ready > picked_up, cancel from the first two).
+    Business rules live in the database as constraints and triggers.
+  '''
+}
+
+// ---------------------------------------------------------------- enums
+
+Enum order_status {
+  placed
+  preparing
+  ready
+  picked_up
+  cancelled
+}
+
+Enum order_channel {
+  walkup
+  mobile
+}
+
+Enum stand_kind {
+  snack
+  beer
+  food
+  mixed
+}
+
+// ---------------------------------------------------------------- reference data
+
+Table games [headercolor: #6B7280] {
+  game_id    serial [pk]
+  game_date  date [not null, unique]
+  opponent   text [not null]
+  attendance integer [not null, note: 'CHECK attendance > 0']
+  Note: 'One row per home game. 42 rows at full scale (6 seasons x 7 games).'
+}
+
+Table stands [headercolor: #6B7280] {
+  stand_id serial [pk]
+  name     text [not null, unique]
+  level    smallint [not null, note: 'CHECK level IN (1, 2)']
+  kind     stand_kind [not null]
+  is_open  boolean [not null, default: true]
+  Note: '10 stands: 6 on level 1, 4 on level 2.'
+}
+
+Table menu_items [headercolor: #6B7280] {
+  item_id     serial [pk]
+  name        text [not null, unique]
+  category    text [not null, note: "'hot food', 'snack', 'drink', 'beer'"]
+  price_cents integer [not null, note: 'CHECK price_cents > 0']
+  is_alcohol  boolean [not null, default: false]
+}
+
+Table stand_menu [headercolor: #6B7280] {
+  stand_id integer [not null, ref: > stands.stand_id]
+  item_id  integer [not null, ref: > menu_items.item_id]
+
+  indexes {
+    (stand_id, item_id) [pk]
+  }
+  Note: 'Which stand sells which item. A beer stand sells beer; this drives the correlated-columns pathology.'
+}
+
+Table ingredients [headercolor: #6B7280] {
+  ingredient_id serial [pk]
+  name          text [not null, unique]
+  unit          text [not null, note: "'each', 'oz', 'lb'"]
+}
+
+Table recipes [headercolor: #6B7280] {
+  item_id       integer [not null, ref: > menu_items.item_id]
+  ingredient_id integer [not null, ref: > ingredients.ingredient_id]
+  qty           numeric(8,2) [not null, note: 'CHECK qty > 0']
+
+  indexes {
+    (item_id, ingredient_id) [pk]
+  }
+  Note: 'Raw goods consumed to make one finished item.'
+}
+
+Table customers [headercolor: #6B7280] {
+  customer_id bigserial [pk]
+  email       text [not null, unique]
+  created_at  timestamptz [not null, default: `now()`]
+  Note: 'Mobile app users only. Walk-up orders are anonymous.'
+}
+
+// ---------------------------------------------------------------- inventory
+
+Table stand_inventory_raw [headercolor: #B45309] {
+  stand_id      integer [not null, ref: > stands.stand_id]
+  ingredient_id integer [not null, ref: > ingredients.ingredient_id]
+  qty_on_hand   numeric(10,2) [not null, note: 'CHECK qty_on_hand >= 0 (can never go negative)']
+
+  indexes {
+    (stand_id, ingredient_id) [pk]
+  }
+  Note: 'Raw goods per stand. Restock converts raw into finished using recipes.'
+}
+
+Table stand_inventory_finished [headercolor: #B45309] {
+  stand_id  integer [not null, ref: > stands.stand_id]
+  item_id   integer [not null, ref: > menu_items.item_id]
+  qty_ready integer [not null, note: 'CHECK qty_ready >= 0 (out of stock = 0, never negative)']
+
+  indexes {
+    (stand_id, item_id) [pk]
+  }
+  Note: 'Prepared items ready to hand over. Hot rows under Zipfian load: popular items at busy stands.'
+}
+
+// ---------------------------------------------------------------- orders
+
+Table orders [headercolor: #1D4ED8] {
+  order_id    bigserial [pk]
+  game_id     integer [not null, ref: > games.game_id, note: 'no index on this FK']
+  stand_id    integer [not null, ref: > stands.stand_id, note: 'no index on this FK']
+  customer_id bigint [ref: > customers.customer_id, note: 'NULL for walk-up. No index on this FK']
+  channel     order_channel [not null]
+  status      order_status [not null, default: 'placed', note: 'no index; changes 3 to 4 times per order']
+  total_cents integer [not null, note: 'CHECK total_cents >= 0']
+  placed_at   timestamptz [not null, default: `now()`]
+  updated_at  timestamptz [not null, default: `now()`]
+
+  Note: '''
+    CHECK mobile_has_customer: a mobile order must have a customer_id, a walk-up must not.
+    Triggers: orders_status_transition (BEFORE UPDATE OF status) rejects illegal transitions
+    and sets updated_at. orders_status_history_ins / _upd (AFTER) write order_status_history.
+    ~1.0M rows at full scale.
+  '''
+}
+
+Table order_items [headercolor: #1D4ED8] {
+  order_id         bigint [not null, ref: > orders.order_id]
+  line_no          smallint [not null]
+  item_id          integer [not null, ref: > menu_items.item_id, note: 'no index on this FK']
+  qty              smallint [not null, note: 'CHECK qty BETWEEN 1 AND 20']
+  unit_price_cents integer [not null, note: 'CHECK unit_price_cents > 0; price at time of sale']
+
+  indexes {
+    (order_id, line_no) [pk]
+  }
+  Note: 'One row per line of an order. ~2.5M rows at full scale (about 2.5 lines per order).'
+}
+
+Table order_status_history [headercolor: #1D4ED8] {
+  history_id bigserial [pk]
+  order_id   bigint [not null, ref: > orders.order_id, note: 'no index on this FK']
+  status     order_status [not null]
+  changed_at timestamptz [not null, default: `now()`]
+
+  Note: 'Audit trail written by triggers (and by the data generator for bulk loads). ~4.0M rows at full scale.'
+}

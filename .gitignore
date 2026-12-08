@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# raw results ARE committed; only local scratch is ignored
+results/scratch/
