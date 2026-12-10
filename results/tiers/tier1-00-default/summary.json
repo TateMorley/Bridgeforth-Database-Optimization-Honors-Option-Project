@@ -4,7 +4,7 @@
     "args": {
       "name": "tier1-00-default",
       "load": "1",
-      "trials": 1,
+      "trials": 3,
       "warmup": 120.0,
       "duration": 300.0,
       "apply": [],
@@ -35,8 +35,8 @@
       "season_report": 0.1
     },
     "env": {
-      "started_utc": "2026-12-10T01:49:19+00:00",
-      "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier1-00-default --load 1 --trials 1 --warmup 120.0 --duration 300.0 --force --note tier 1 (limits in tiers/tier1.json), attempt attempts/tier1/00-default.conf",
+      "started_utc": "2026-12-10T04:50:21+00:00",
+      "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier1-00-default --load 1 --trials 3 --warmup 120 --duration 300 --force --note tier 1 (limits in tiers/tier1.json), attempt attempts/tier1/00-default.conf",
       "git_commit": "4a0b59a",
       "git_dirty": true,
       "host": {
@@ -321,642 +321,645 @@
       "1x": {
         "target_rate_tps": 54.63888888888889,
         "warnings": [],
-        "stability": null
+        "stability": {
+          "overall_p95_spread_pct": 316127.7,
+          "verdict": "NOT stable: tighten the environment before trusting small improvements."
+        }
       }
     }
   },
   "by_load": {
     "1x": {
-      "trials": 1,
+      "trials": 3,
       "throughput_tps": {
         "median": 54.96,
-        "min": 54.96,
-        "max": 54.96,
-        "n": 1
+        "min": 43.22,
+        "max": 55.07,
+        "n": 3
       },
       "error_rate": {
         "median": 0.0,
         "min": 0.0,
-        "max": 0.0,
-        "n": 1
+        "max": 0.003,
+        "n": 3
       },
       "client_lag_p99_ms": {
-        "median": 0.084,
-        "min": 0.084,
+        "median": 0.066,
+        "min": 0.059,
         "max": 0.084,
-        "n": 1
+        "n": 3
       },
       "per_txn": {
         "overall": {
           "requests_per_trial": {
             "median": 16487.0,
-            "min": 16487,
-            "max": 16487,
-            "n": 1
+            "min": 16352,
+            "max": 16521,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 45,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 0.896,
-            "min": 0.896,
-            "max": 0.896,
-            "n": 1
+            "median": 0.911,
+            "min": 0.885,
+            "max": 89280.454,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 67.447,
-            "min": 67.447,
-            "max": 67.447,
-            "n": 1
+            "median": 73.65,
+            "min": 48.079,
+            "max": 232876.111,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 489.619,
-            "min": 489.619,
-            "max": 489.619,
-            "n": 1
+            "median": 637.672,
+            "min": 364.07,
+            "max": 241874.835,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 22657.144,
-            "min": 22657.144,
-            "max": 22657.144,
-            "n": 1
+            "median": 25173.229,
+            "min": 7242.33,
+            "max": 763438.997,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 0.869,
-            "min": 0.869,
-            "max": 0.869,
-            "n": 1
+            "median": 0.884,
+            "min": 0.86,
+            "max": 99.996,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 67.425,
-            "min": 67.425,
-            "max": 67.425,
-            "n": 1
+            "median": 73.625,
+            "min": 48.059,
+            "max": 231496.071,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 489.587,
-            "min": 489.587,
-            "max": 489.587,
-            "n": 1
+            "median": 637.652,
+            "min": 364.049,
+            "max": 240741.143,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 22657.121,
-            "min": 22657.121,
-            "max": 22657.121,
-            "n": 1
+            "median": 25173.201,
+            "min": 7242.305,
+            "max": 586337.162,
+            "n": 3
           }
         },
         "browse_menu": {
           "requests_per_trial": {
-            "median": 6817.0,
-            "min": 6817,
+            "median": 6665.0,
+            "min": 6610,
             "max": 6817,
-            "n": 1
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 1,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 0.804,
-            "min": 0.804,
-            "max": 0.804,
-            "n": 1
+            "median": 0.794,
+            "min": 0.788,
+            "max": 86929.047,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 44.6,
-            "min": 44.6,
-            "max": 44.6,
-            "n": 1
+            "median": 48.893,
+            "min": 16.883,
+            "max": 231795.768,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 78.971,
-            "min": 78.971,
-            "max": 78.971,
-            "n": 1
+            "median": 82.066,
+            "min": 55.779,
+            "max": 241451.188,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 312.63,
-            "min": 312.63,
-            "max": 312.63,
-            "n": 1
+            "median": 192.955,
+            "min": 91.277,
+            "max": 320648.224,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 0.78,
-            "min": 0.78,
-            "max": 0.78,
-            "n": 1
+            "median": 0.769,
+            "min": 0.764,
+            "max": 51.832,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 44.581,
-            "min": 44.581,
-            "max": 44.581,
-            "n": 1
+            "median": 48.872,
+            "min": 16.859,
+            "max": 230290.192,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 78.944,
-            "min": 78.944,
-            "max": 78.944,
-            "n": 1
+            "median": 82.039,
+            "min": 55.747,
+            "max": 240273.812,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 312.61,
-            "min": 312.61,
-            "max": 312.61,
-            "n": 1
+            "median": 192.939,
+            "min": 91.255,
+            "max": 320648.204,
+            "n": 3
           }
         },
         "check_order_status": {
           "requests_per_trial": {
-            "median": 4921.0,
+            "median": 5015.0,
             "min": 4921,
-            "max": 4921,
-            "n": 1
+            "max": 5104,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 0.799,
-            "min": 0.799,
-            "max": 0.799,
-            "n": 1
+            "median": 0.8,
+            "min": 0.797,
+            "max": 87579.106,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 39.926,
-            "min": 39.926,
-            "max": 39.926,
-            "n": 1
+            "median": 50.866,
+            "min": 14.994,
+            "max": 232386.833,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 78.914,
-            "min": 78.914,
-            "max": 78.914,
-            "n": 1
+            "median": 81.653,
+            "min": 52.593,
+            "max": 241432.373,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 338.197,
-            "min": 338.197,
-            "max": 338.197,
-            "n": 1
+            "median": 425.208,
+            "min": 88.996,
+            "max": 600605.619,
+            "n": 3
           },
           "service_ms.p50": {
             "median": 0.775,
-            "min": 0.775,
-            "max": 0.775,
-            "n": 1
+            "min": 0.772,
+            "max": 48.548,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 39.901,
-            "min": 39.901,
-            "max": 39.901,
-            "n": 1
+            "median": 50.852,
+            "min": 14.979,
+            "max": 231498.636,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 78.89,
-            "min": 78.89,
-            "max": 78.89,
-            "n": 1
+            "median": 81.619,
+            "min": 52.571,
+            "max": 240703.713,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 338.185,
-            "min": 338.185,
-            "max": 338.185,
-            "n": 1
+            "median": 425.189,
+            "min": 88.977,
+            "max": 357786.375,
+            "n": 3
           }
         },
         "place_order": {
           "requests_per_trial": {
-            "median": 2505.0,
+            "median": 2518.0,
             "min": 2505,
-            "max": 2505,
-            "n": 1
+            "max": 2535,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 1,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 3.754,
-            "min": 3.754,
-            "max": 3.754,
-            "n": 1
+            "median": 3.916,
+            "min": 3.6,
+            "max": 96130.771,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 83.402,
-            "min": 83.402,
-            "max": 83.402,
-            "n": 1
+            "median": 97.526,
+            "min": 65.884,
+            "max": 233546.709,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 252.39,
-            "min": 252.39,
-            "max": 252.39,
-            "n": 1
+            "median": 276.724,
+            "min": 205.77,
+            "max": 241148.838,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 1212.527,
-            "min": 1212.527,
-            "max": 1212.527,
-            "n": 1
+            "median": 1848.102,
+            "min": 1437.03,
+            "max": 745975.204,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 3.731,
-            "min": 3.731,
-            "max": 3.731,
-            "n": 1
+            "median": 3.878,
+            "min": 3.569,
+            "max": 500.599,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 83.389,
-            "min": 83.389,
-            "max": 83.389,
-            "n": 1
+            "median": 97.508,
+            "min": 65.865,
+            "max": 232378.859,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 252.362,
-            "min": 252.362,
-            "max": 252.362,
-            "n": 1
+            "median": 276.706,
+            "min": 205.739,
+            "max": 240058.342,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 1212.515,
-            "min": 1212.515,
-            "max": 1212.515,
-            "n": 1
+            "median": 1848.08,
+            "min": 1437.007,
+            "max": 503442.185,
+            "n": 3
           }
         },
         "advance_order_status": {
           "requests_per_trial": {
             "median": 1687.0,
-            "min": 1687,
-            "max": 1687,
-            "n": 1
+            "min": 1642,
+            "max": 1699,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 1,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 1.529,
-            "min": 1.529,
-            "max": 1.529,
-            "n": 1
+            "median": 1.621,
+            "min": 1.556,
+            "max": 86938.336,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 65.114,
-            "min": 65.114,
-            "max": 65.114,
-            "n": 1
+            "median": 71.346,
+            "min": 45.834,
+            "max": 233754.189,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 111.672,
-            "min": 111.672,
-            "max": 111.672,
-            "n": 1
+            "median": 346.392,
+            "min": 186.751,
+            "max": 241987.837,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 478.731,
-            "min": 478.731,
-            "max": 478.731,
-            "n": 1
+            "median": 1265.46,
+            "min": 1027.743,
+            "max": 316939.155,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 1.505,
-            "min": 1.505,
-            "max": 1.505,
-            "n": 1
+            "median": 1.595,
+            "min": 1.532,
+            "max": 201.366,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 65.086,
-            "min": 65.086,
-            "max": 65.086,
-            "n": 1
+            "median": 71.324,
+            "min": 45.808,
+            "max": 232614.577,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 111.646,
-            "min": 111.646,
-            "max": 111.646,
-            "n": 1
+            "median": 346.37,
+            "min": 186.732,
+            "max": 240200.584,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 478.708,
-            "min": 478.708,
-            "max": 478.708,
-            "n": 1
+            "median": 1265.432,
+            "min": 1027.716,
+            "max": 316939.127,
+            "n": 3
           }
         },
         "stand_queue": {
           "requests_per_trial": {
             "median": 246.0,
-            "min": 246,
-            "max": 246,
-            "n": 1
+            "min": 223,
+            "max": 272,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 10,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 316.565,
-            "min": 316.565,
-            "max": 316.565,
-            "n": 1
+            "median": 446.454,
+            "min": 210.041,
+            "max": 156228.361,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 1617.032,
-            "min": 1617.032,
-            "max": 1617.032,
-            "n": 1
+            "median": 1932.354,
+            "min": 757.382,
+            "max": 731279.63,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 2832.846,
-            "min": 2832.846,
-            "max": 2832.846,
-            "n": 1
+            "median": 3436.348,
+            "min": 985.619,
+            "max": 754749.405,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 3139.736,
-            "min": 3139.736,
-            "max": 3139.736,
-            "n": 1
+            "median": 3857.518,
+            "min": 1070.267,
+            "max": 763438.997,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 316.539,
-            "min": 316.539,
-            "max": 316.539,
-            "n": 1
+            "median": 446.428,
+            "min": 210.021,
+            "max": 81369.614,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 1617.019,
-            "min": 1617.019,
-            "max": 1617.019,
-            "n": 1
+            "median": 1932.335,
+            "min": 757.36,
+            "max": 511370.237,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 2832.825,
-            "min": 2832.825,
-            "max": 2832.825,
-            "n": 1
+            "median": 3436.331,
+            "min": 985.595,
+            "max": 563639.521,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 3139.715,
-            "min": 3139.715,
-            "max": 3139.715,
-            "n": 1
+            "median": 3857.501,
+            "min": 1070.243,
+            "max": 586337.162,
+            "n": 3
           }
         },
         "restock": {
           "requests_per_trial": {
             "median": 248.0,
-            "min": 248,
-            "max": 248,
-            "n": 1
+            "min": 220,
+            "max": 251,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 2.997,
-            "min": 2.997,
-            "max": 2.997,
-            "n": 1
+            "median": 3.237,
+            "min": 3.012,
+            "max": 87127.729,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 74.417,
-            "min": 74.417,
-            "max": 74.417,
-            "n": 1
+            "median": 95.948,
+            "min": 65.41,
+            "max": 230459.204,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 174.412,
-            "min": 174.412,
-            "max": 174.412,
-            "n": 1
+            "median": 238.01,
+            "min": 84.977,
+            "max": 239315.805,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 295.708,
-            "min": 295.708,
-            "max": 295.708,
-            "n": 1
+            "median": 1188.21,
+            "min": 1041.764,
+            "max": 242408.875,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 2.974,
-            "min": 2.974,
-            "max": 2.974,
-            "n": 1
+            "median": 3.204,
+            "min": 2.984,
+            "max": 485.382,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 74.399,
-            "min": 74.399,
-            "max": 74.399,
-            "n": 1
+            "median": 95.93,
+            "min": 65.386,
+            "max": 230459.161,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 174.387,
-            "min": 174.387,
-            "max": 174.387,
-            "n": 1
+            "median": 237.98,
+            "min": 84.953,
+            "max": 239315.785,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 295.697,
-            "min": 295.697,
-            "max": 295.697,
-            "n": 1
+            "median": 1188.178,
+            "min": 1041.751,
+            "max": 242408.861,
+            "n": 3
           }
         },
         "sales_report": {
           "requests_per_trial": {
-            "median": 44.0,
-            "min": 44,
+            "median": 40.0,
+            "min": 37,
             "max": 44,
-            "n": 1
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 18,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 1817.359,
-            "min": 1817.359,
-            "max": 1817.359,
-            "n": 1
+            "median": 2346.54,
+            "min": 1569.903,
+            "max": 80556.605,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 10289.296,
-            "min": 10289.296,
-            "max": 10289.296,
-            "n": 1
+            "median": 11910.465,
+            "min": 3612.888,
+            "max": 753158.321,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 11269.065,
-            "min": 11269.065,
-            "max": 11269.065,
-            "n": 1
+            "median": 12764.397,
+            "min": 3816.454,
+            "max": 759071.508,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 11374.942,
-            "min": 11374.942,
-            "max": 11374.942,
-            "n": 1
+            "median": 12783.877,
+            "min": 3837.453,
+            "max": 760549.804,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 1817.337,
-            "min": 1817.337,
-            "max": 1817.337,
-            "n": 1
+            "median": 2346.518,
+            "min": 1569.888,
+            "max": 80556.585,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 10289.278,
-            "min": 10289.278,
-            "max": 10289.278,
-            "n": 1
+            "median": 11910.439,
+            "min": 3612.864,
+            "max": 566359.036,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 11269.041,
-            "min": 11269.041,
-            "max": 11269.041,
-            "n": 1
+            "median": 12764.372,
+            "min": 3816.433,
+            "max": 570348.308,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 11374.917,
-            "min": 11374.917,
-            "max": 11374.917,
-            "n": 1
+            "median": 12783.848,
+            "min": 3837.432,
+            "max": 571345.626,
+            "n": 3
           }
         },
         "season_report": {
           "requests_per_trial": {
             "median": 19.0,
-            "min": 19,
-            "max": 19,
-            "n": 1
+            "min": 13,
+            "max": 29,
+            "n": 3
           },
           "errors_per_trial": {
             "median": 0.0,
             "min": 0,
-            "max": 0,
-            "n": 1
+            "max": 14,
+            "n": 3
           },
           "out_of_stock_per_trial": {
             "median": 0.0,
             "min": 0,
             "max": 0,
-            "n": 1
+            "n": 3
           },
           "latency_ms.p50": {
-            "median": 6379.181,
-            "min": 6379.181,
-            "max": 6379.181,
-            "n": 1
+            "median": 7274.203,
+            "min": 4044.693,
+            "max": 199958.167,
+            "n": 3
           },
           "latency_ms.p95": {
-            "median": 22118.179,
-            "min": 22118.179,
-            "max": 22118.179,
-            "n": 1
+            "median": 23366.368,
+            "min": 6815.994,
+            "max": 657405.554,
+            "n": 3
           },
           "latency_ms.p99": {
-            "median": 22549.351,
-            "min": 22549.351,
-            "max": 22549.351,
-            "n": 1
+            "median": 24811.857,
+            "min": 7157.063,
+            "max": 726724.191,
+            "n": 3
           },
           "latency_ms.max": {
-            "median": 22657.144,
-            "min": 22657.144,
-            "max": 22657.144,
-            "n": 1
+            "median": 25173.229,
+            "min": 7242.33,
+            "max": 744053.851,
+            "n": 3
           },
           "service_ms.p50": {
-            "median": 6379.159,
-            "min": 6379.159,
-            "max": 6379.159,
-            "n": 1
+            "median": 7274.183,
+            "min": 4044.672,
+            "max": 175115.22,
+            "n": 3
           },
           "service_ms.p95": {
-            "median": 22118.157,
-            "min": 22118.157,
-            "max": 22118.157,
-            "n": 1
+            "median": 23366.346,
+            "min": 6815.978,
+            "max": 472349.777,
+            "n": 3
           },
           "service_ms.p99": {
-            "median": 22549.328,
-            "min": 22549.328,
-            "max": 22549.328,
-            "n": 1
+            "median": 24811.83,
+            "min": 7157.04,
+            "max": 531785.551,
+            "n": 3
           },
           "service_ms.max": {
-            "median": 22657.121,
-            "min": 22657.121,
-            "max": 22657.121,
-            "n": 1
+            "median": 25173.201,
+            "min": 7242.305,
+            "max": 546644.495,
+            "n": 3
           }
         }
       }

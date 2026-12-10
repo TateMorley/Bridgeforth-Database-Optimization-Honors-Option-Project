@@ -3,7 +3,7 @@
   "args": {
     "name": "tier1-00-default",
     "load": "1",
-    "trials": 1,
+    "trials": 3,
     "warmup": 120.0,
     "duration": 300.0,
     "apply": [],
@@ -34,8 +34,8 @@
     "season_report": 0.1
   },
   "env": {
-    "started_utc": "2026-12-10T01:49:19+00:00",
-    "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier1-00-default --load 1 --trials 1 --warmup 120.0 --duration 300.0 --force --note tier 1 (limits in tiers/tier1.json), attempt attempts/tier1/00-default.conf",
+    "started_utc": "2026-12-10T04:50:21+00:00",
+    "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier1-00-default --load 1 --trials 3 --warmup 120 --duration 300 --force --note tier 1 (limits in tiers/tier1.json), attempt attempts/tier1/00-default.conf",
     "git_commit": "4a0b59a",
     "git_dirty": true,
     "host": {
@@ -320,7 +320,10 @@
     "1x": {
       "target_rate_tps": 54.63888888888889,
       "warnings": [],
-      "stability": null
+      "stability": {
+        "overall_p95_spread_pct": 316127.7,
+        "verdict": "NOT stable: tighten the environment before trusting small improvements."
+      }
     }
   }
 }
