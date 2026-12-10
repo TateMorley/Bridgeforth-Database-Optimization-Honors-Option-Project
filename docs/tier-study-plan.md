@@ -64,7 +64,8 @@ knobs differ between tiers, a gap between tiers reflects the whole profile, not 
 3. Every attempt file lists all 10 knobs. Review each one, and state a prediction and a reason
    before running. `run_tier.py` refuses to run if either is blank.
 4. Each configuration runs 3 trials from an identical data snapshot, 120 s warm-up and
-   300 s measured, at the same load level.
+   300 s measured, at the same load level (1x, the default; do not pass `--load`) and the same
+   transaction mix (`DEFAULT_MIX` in `loadgen/workload.py`, report weights halved on Dec 9).
 5. When an attempt changes several knobs, credit the result to the combination. To credit one
    knob, change only that knob from an earlier attempt.
 
@@ -76,10 +77,11 @@ Default performance per tier; each tier's path across 8 attempts; time against w
 wrong predictions explained with query plans; best configuration per tier.
 
 ## Open points
-- Calibrate Tier 1 at 1x load first. If it cannot keep up at all, lower the load for every tier.
+- Resolved Dec 9: Tier 1 could not keep up at 1x with the original mix (see Status as of Dec 9). The
+  report query weights were halved instead of lowering the load, so every tier still runs 1x.
 - A 300 s window may see no timed checkpoint on Tiers 3 and 4 (10 and 15 min timeouts).
   Use a longer duration (and rerun the comparison run to match) when testing checkpoints.
-- season_report is rare (0.2% weight, about 30 requests per trial), so read its p95 with care.
+- season_report is rare (0.1% weight since Dec 9, about 17 requests per trial), so read its p95 with care.
 - More work_mem is not automatically faster. In a short cloud test, season_report took about
   1.5 s at 4MB and 2.5 s at 128MB with no spill. That was a different machine: retest.
 - The course description also asks for index and query experiments. Confirm with the
@@ -98,6 +100,29 @@ Not yet tested: WSL setup, the real CPU and memory caps, and `run_tier.py` drivi
 Windows. The smoke tests in `docs/pc-setup.md` cover these.
 
 Next: set up the PC, smoke test, then run each tier's default.
+
+## Status as of Dec 9
+
+Done on the PC: WSL2 and Postgres 16 set up, scale 2.0 data loaded (2,000,892 orders, all
+consistency checks 0), snapshot `concessions_golden` saved (1,292 MB), all four tiers applied and
+verified with real CPU and memory caps.
+
+Smoke test at 1x with the original mix (one short trial each):
+
+| Tier | Result |
+|---|---|
+| 4, 3, 2 | OK: about 56 tx/s against a 55.7 target, 0 errors, client lag p99 0.1 ms |
+| 1 | Failed: requests piled up past 3,500, then the out-of-memory killer stopped Postgres |
+
+Tier 1 also failed at 0.75x and held at 0.5x for a full 7 minute run. Decision: halve the three
+report weights (`stand_queue`, `sales_report`, `season_report`) and keep 1x for every tier, so the
+tiers are compared on the real fan load. Details and numbers are in `docs/workload-design.md`,
+"Changed Dec 9". Two lessons for running: an out-of-memory kill leaves the Postgres service stuck
+(recovery steps are in `docs/pc-setup.md`), and a short test can look healthy before a slow pile-up
+begins, so validate a tier with a full length run.
+
+Next: one full-length Tier 1 run at 1x with the new mix (no pile-up, no OOM line in the Postgres
+log), then the real `00-default` runs for tiers 4, 3, 2, 1.
 
 ## How the code works
 | Code | What happens under the hood |

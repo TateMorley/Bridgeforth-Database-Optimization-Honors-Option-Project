@@ -47,12 +47,13 @@ Each simulated client picks the next transaction by these weights.
 | `check_order_status(order)` | 30% | read | mobile app polls while waiting; in practice polling outnumbers placement |
 | `place_order` | 15% | write (multi-table, one txn) | insert order + lines, decrement finished inventory, fail cleanly if out of stock |
 | `advance_order_status` | 10% | write (hot rows) | kitchen/runner moves placed -> preparing -> ready -> picked_up |
-| `stand_queue(stand)` | 3% | read | a stand's open orders, oldest first; the kitchen screen |
+| `stand_queue(stand)` | 1.5% (3% until Dec 9) | read | a stand's open orders, oldest first; the kitchen screen |
 | `restock` | 1.5% | write | raw -> finished conversion (uses recipes) |
-| `sales_report(game)` | 0.5% | read (heavy aggregate) | admin/ops; the occasional expensive query that disturbs everything else |
+| `sales_report(game)` | 0.25% (0.5% until Dec 9) | read (heavy aggregate) | admin/ops; the occasional expensive query that disturbs everything else |
 
 Weights are a starting hypothesis, not data: they are configurable and the report states
-this plainly.
+this plainly. `season_report` (section at the end) is the eighth transaction. The three report
+weights were halved on Dec 9; see "Changed Dec 9" at the end of this file.
 
 ## 4. Skew model (Zipfian)
 
@@ -114,5 +115,46 @@ Chosen so each is realistic in this domain and has an observable symptom:
 
 ## Added Dec 5: season_report
 
-An eighth transaction (weight 0.2) totals spending per mobile customer across all history.
+An eighth transaction (weight 0.2 until Dec 9, now 0.1) totals spending per mobile customer across all history.
 It groups and sorts millions of rows so that `work_mem` has a measurable effect.
+
+## Changed Dec 9: report weights halved
+
+**What changed.** In `DEFAULT_MIX` (`loadgen/workload.py`): `stand_queue` 3% to 1.5%,
+`sales_report` 0.5% to 0.25%, `season_report` 0.2% to 0.1%. The other five weights are
+unchanged. The weights now sum to 98.35. Every tier runs this same mix, and each run's
+`run.json` records the mix it used.
+
+**Why.** Tier 1 (0.5 CPU, 384 MB) could not survive the old mix at 1x. In the Dec 9 smoke tests:
+
+| Tier 1 load | What happened |
+|---|---|
+| 1x | requests in flight grew from under 20 to over 3,500 in under two minutes; afterwards the Linux out-of-memory killer ended a Postgres process and the server stopped |
+| 0.75x | fine for about 80 s, then the same pile-up and a dropped connection |
+| 0.5x | held for the full 7 minutes (120 s warm-up + 300 s measured), 0 errors, in-flight stayed at 1 to 6 |
+
+Tiers 2, 3 and 4 kept up at 1x with 0 errors. At 0.5x on Tier 1, three queries did most of the
+work, because the baseline schema has no index for them (section 8, item 1) and 384 MB cannot
+cache the tables:
+
+| Query | Data touched per call | Temp spill per call | Tier 1 p50 at 0.5x |
+|---|---|---|---|
+| `stand_queue` | about 160 MB (scans all of `orders`) | none | 376 ms |
+| `sales_report` | about 410 MB | about 100 MB | 1.6 s |
+| `season_report` | about 410 MB | about 370 MB | 5.5 s |
+
+Together they spilled 8.9 GB to temp files in 5 minutes. Halving their weights at 1x gives the
+same report-query rate as the 0.5x run that survived, while fan traffic stays at the real rate.
+The growth of open orders was not the cause: these queries scan the whole table whether 1,500
+or 5,000 orders are open.
+
+**What did not change.** The order rate. `engine.total_rate()` sets the total rate from
+`place_order`'s share of the mix, so orders still arrive at 15,000 per 30 minutes (8.33 per
+second). The 1x target moves from about 55.7 to about 54.6 transactions per second.
+
+**Caveats to state in the report.**
+- The weights remain a hypothesis, not measured data, as in section 3. Report queries are rarer,
+  so their disturbance of everything else is milder than in the original design.
+- `season_report` now sends about 17 requests per 5 minute trial at 1x (about 33 before), so read
+  its p95 with care.
+- Smoke test results from before this change used the old mix and were replaced by the real runs.

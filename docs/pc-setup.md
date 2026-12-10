@@ -31,7 +31,8 @@ Close other programs and plug the PC in while benchmarks run.
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
-Reboot if asked. On the first launch Ubuntu asks you to create a Linux username and password.
+Reboot if asked. If it says `ERROR_ALREADY_EXISTS`, Ubuntu is already installed: skip ahead.
+On the first launch Ubuntu asks you to create a Linux username and password.
 Pick anything and remember it, because `sudo` will ask for it.
 
 **2. Cap what WSL can use.** The file goes in your user profile folder, **not** in the repo.
@@ -83,12 +84,18 @@ python loadgen/prepare.py --dsn $db
 - The generator must finish with every check at `0` and `OK`.
 - `prepare.py` must end with `snapshot saved`.
 
-You only redo this if the data generator changes. You can close the Ubuntu window now.
+You only redo this if the data generator changes. `prepare.py` is safe to rerun: it removes the
+previous live game before adding a new one and re-saves the snapshot. You can close the Ubuntu window now.
 
-## Part D: smoke tests (about 6 minutes)
+## Part D: smoke tests (about 6 to 20 minutes)
 
-Quick, small runs of the biggest and smallest tiers. Each `run_tier.py` call applies the tier
-through WSL for you, then benchmarks.
+All four tiers at once (about 15 to 20 minutes), in PowerShell. It checks the setup first and
+grades each tier on errors, throughput, client lag and warnings:
+```powershell
+python scripts\smoke_all.py
+```
+Or run single tiers by hand. Each `run_tier.py` call applies the tier through WSL for you, then
+benchmarks.
 ```powershell
 python run_tier.py --tier 4 --attempt 00-default --trials 1 --warmup 10 --duration 60
 python run_tier.py --tier 1 --attempt 00-default --trials 1 --warmup 30 --duration 120
@@ -98,12 +105,27 @@ Open `results\tiers\tier4-00-default\summary.md` and `tier1-00-default` and chec
 | Look for | Good |
 |---|---|
 | `error rate` and the errors column | 0 |
-| Throughput | within about 5% of the target (about 55 tx/s at 1x) |
+| Throughput | within about 5% of the target (about 54.6 tx/s at 1x) |
 | `client lag p99` | under about 5 ms |
 | Warnings at the bottom | none |
 
-If Tier 1 can't keep up at 1x, stop and talk it through before the real runs. We would lower
-the load for every tier, not just that one.
+Watch the `in-flight=` column while a run goes. It should stay in the single or low double
+digits. If it keeps climbing, press Ctrl+C right away: the tier cannot keep up, and letting
+requests pile up can get Postgres killed by the memory limit.
+
+On Dec 9, Tier 1 could not keep up with the original mix at 1x (it was killed by the memory
+limit), so the three report weights were halved; see `docs/workload-design.md`, "Changed Dec 9".
+Before the real runs, validate Tier 1 at 1x with the new mix over a full length trial, because a
+short test can look healthy and collapse after a minute or two:
+```powershell
+python run_tier.py --tier 1 --attempt 00-default --trials 1 --warmup 120 --duration 300 --force
+```
+Then in Ubuntu confirm there was no memory kill (no output means clean):
+```bash
+sudo journalctl -u postgresql@16-main --since "15 min ago" --no-pager | grep -i -E "OOM|killed"
+```
+If Tier 1 still cannot hold 1x, stop and talk it through before the real runs. Every tier must
+run the same load and mix, so any change applies to all four.
 
 ## Part E: first baseline on each tier (about 2 hours)
 
@@ -150,3 +172,39 @@ Keep the two digit number at the start of each name, because the charts use it.
 | `client lag p99` around 15 ms | The Windows timer fix isn't active; check you are on this repo's `loadgen/engine.py` |
 | Python script says `No module named asyncpg` | `python -m pip install -r loadgen/requirements.txt` |
 | WSL feels starved or the PC slows | Lower `memory` or `processors` in `.wslconfig`, then `wsl --shutdown` |
+| `python` not found in Ubuntu | Every Python command except `wsl_apply.py` runs in PowerShell, not Ubuntu |
+| `Could not get lock /var/lib/apt/lists/lock` during bootstrap | Another apt process is running, often right after a restart. Wait for it to finish, then rerun |
+| `in-flight` keeps climbing during a run | Press Ctrl+C right away; the tier cannot keep up at this load |
+| Run ends with `connection is closed`, or the next `run_tier.py` fails in `wsl_apply.py` with `psql ... exit status 2` | Postgres was stopped by the memory limit. See "Recovering a stuck Postgres" below |
+
+## Recovering a stuck Postgres
+
+If a tier runs out of memory, Linux's out-of-memory killer ends a Postgres process and systemd
+stops the whole service. The stop can hang, and `run_tier.py` cannot restart a stopped server
+(its first step needs a live connection). In Ubuntu:
+
+```bash
+sudo systemctl status postgresql@16-main --no-pager | head -8
+```
+
+If it says `deactivating (stop-sigterm)` or `Result: oom-kill`, clear it and start fresh:
+
+```bash
+sudo systemctl kill -s SIGKILL postgresql@16-main
+sleep 3
+sudo systemctl start postgresql@16-main
+until pg_isready -p 5433; do sleep 5; done
+sudo runuser -u postgres -- psql -p 5433 -XAtc "select datname from pg_database order by 1"
+```
+
+- The first line force-kills the leftover processes; the start line launches a fresh server,
+  which runs crash recovery first (a few minutes under Tier 1's half-core cap).
+- `pg_isready` loops until the server says `accepting connections`.
+- The last line lists the databases. You need `concessions` and `concessions_golden`. If the
+  snapshot is missing, rerun `generate.py` and `prepare.py` from Part C.
+
+To check whether a run was killed by the memory limit:
+```bash
+sudo journalctl -u postgresql@16-main --since "30 min ago" --no-pager | grep -i -E "OOM|killed"
+```
+Treat any hit as a failed run, whatever the summary says.

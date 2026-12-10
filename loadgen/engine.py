@@ -46,7 +46,7 @@ else:
 
 def total_rate(load: float, mix: dict[str, float]) -> float:
     """Transactions/second for a load multiplier. 1x = real halftime ORDER rate, and the other
-    transaction types arrive in proportion to the mix (so 1x is ~55.6 tx/s with the default mix)."""
+    transaction types arrive in proportion to the mix (so 1x is ~54.6 tx/s with the default mix)."""
     share = mix["place_order"] / sum(mix.values())
     return load * REAL_HALFTIME_ORDERS_PER_SEC / share
 

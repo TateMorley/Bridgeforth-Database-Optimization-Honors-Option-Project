@@ -25,15 +25,19 @@ TXN_TYPES = [
     "browse_menu", "check_order_status", "place_order", "advance_order_status",
     "stand_queue", "restock", "sales_report", "season_report",
 ]
+# Report weights halved on Dec 9 (stand_queue 3.0 -> 1.5, sales_report 0.5 -> 0.25,
+# season_report 0.2 -> 0.1) so Tier 1 (0.5 CPU, 384 MB) survives 1x. The order rate does not
+# change: engine.total_rate() sets the total rate from place_order's share, so orders still
+# arrive at the real halftime rate. See docs/workload-design.md, 'Changed Dec 9'.
 DEFAULT_MIX = {
     "browse_menu": 40.0,
     "check_order_status": 30.0,
     "place_order": 15.0,
     "advance_order_status": 10.0,
-    "stand_queue": 3.0,
+    "stand_queue": 1.5,
     "restock": 1.5,
-    "sales_report": 0.5,
-    "season_report": 0.2,
+    "sales_report": 0.25,
+    "season_report": 0.1,
 }
 
 # Outcomes recorded per request

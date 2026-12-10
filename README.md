@@ -4,7 +4,9 @@ CS 374 Honors Option. A transactional PostgreSQL database for JMU Bridgeforth St
 concessions (walk-up and mobile orders), driven by a simulated concurrent workload and
 tuned through documented experiments.
 
-**Status:** Tier study tooling built. Next: set up the PC and run each tier's default.
+**Status:** PC set up and smoke tested. On Dec 9 the three report query weights were halved so
+every tier can run the full 1x load (`docs/workload-design.md`, "Changed Dec 9"). Next: validate
+Tier 1 at 1x, then run each tier's default.
 
 - Plan: `docs/tier-study-plan.md`
 - Setup and how to run: `docs/pc-setup.md`
