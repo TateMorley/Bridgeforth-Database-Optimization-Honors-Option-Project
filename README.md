@@ -4,9 +4,9 @@ CS 374 Honors Option. A transactional PostgreSQL database for JMU Bridgeforth St
 concessions (walk-up and mobile orders), driven by a simulated concurrent workload and
 tuned through documented experiments.
 
-**Status:** PC set up and smoke tested. On Dec 9 the three report query weights were halved so
-every tier can run the full 1x load (`docs/workload-design.md`, "Changed Dec 9"). Next: validate
-Tier 1 at 1x, then run each tier's default.
+**Status:** Baselines and attempt 01 (`work_mem` and `random_page_cost` together) are done for all four
+tiers at 1x. Tier 1 is unstable at baseline and is recorded as a finding. Tuning follows a ceiling rule
+(`docs/tier-study-plan.md`, which has the results and findings). Next: single-knob runs on Tiers 4 and 2.
 
 - Plan: `docs/tier-study-plan.md`
 - Setup and how to run: `docs/pc-setup.md`
