@@ -1,0 +1,294 @@
+=== browse_menu ===
+params: [1]
+SELECT m.item_id, m.name, m.price_cents, COALESCE(f.qty_ready, 0) AS qty_ready
+        FROM stand_menu sm
+        JOIN menu_items m USING (item_id)
+        LEFT JOIN stand_inventory_finished f
+               ON f.stand_id = sm.stand_id AND f.item_id = sm.item_id
+        WHERE sm.stand_id = $1
+        ORDER BY m.item_id
+
+Sort  (cost=7.89..7.92 rows=11 width=22) (actual time=0.075..0.078 rows=11 loops=1)
+  Sort Key: m.item_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=8
+  ->  Hash Left Join  (cost=6.40..7.70 rows=11 width=22) (actual time=0.054..0.060 rows=11 loops=1)
+        Hash Cond: (sm.item_id = f.item_id)
+        Buffers: shared hit=5
+        ->  Hash Join  (cost=2.48..3.74 rows=11 width=26) (actual time=0.025..0.028 rows=11 loops=1)
+              Hash Cond: (m.item_id = sm.item_id)
+              Buffers: shared hit=3
+              ->  Seq Scan on menu_items m  (cost=0.00..1.20 rows=20 width=18) (actual time=0.002..0.002 rows=20 loops=1)
+                    Buffers: shared hit=1
+              ->  Hash  (cost=2.34..2.34 rows=11 width=8) (actual time=0.013..0.013 rows=11 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=2
+                    ->  Index Only Scan using stand_menu_pkey on stand_menu sm  (cost=0.14..2.34 rows=11 width=8) (actual time=0.009..0.010 rows=11 loops=1)
+                          Index Cond: (stand_id = 1)
+                          Heap Fetches: 0
+                          Buffers: shared hit=2
+        ->  Hash  (cost=3.79..3.79 rows=11 width=12) (actual time=0.020..0.022 rows=11 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              Buffers: shared hit=2
+              ->  Seq Scan on stand_inventory_finished f  (cost=0.00..3.79 rows=11 width=12) (actual time=0.005..0.018 rows=11 loops=1)
+                    Filter: (stand_id = 1)
+                    Rows Removed by Filter: 132
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=124
+Planning Time: 0.240 ms
+Execution Time: 0.111 ms
+
+=== check_order_status ===
+params: [2005980]
+SELECT o.status, o.updated_at, o.total_cents, oi.line_no, m.name, oi.qty
+        FROM orders o
+        JOIN order_items oi USING (order_id)
+        JOIN menu_items m USING (item_id)
+        WHERE o.order_id = $1
+
+Hash Join  (cost=2.31..12.17 rows=3 width=30) (actual time=0.025..0.027 rows=4 loops=1)
+  Hash Cond: (oi.item_id = m.item_id)
+  Buffers: shared hit=9
+  ->  Nested Loop  (cost=0.86..10.71 rows=3 width=24) (actual time=0.017..0.018 rows=4 loops=1)
+        Buffers: shared hit=8
+        ->  Index Scan using orders_pkey on orders o  (cost=0.43..4.45 rows=1 width=24) (actual time=0.002..0.002 rows=1 loops=1)
+              Index Cond: (order_id = '2005980'::bigint)
+              Buffers: shared hit=4
+        ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..6.24 rows=3 width=16) (actual time=0.014..0.014 rows=4 loops=1)
+              Index Cond: (order_id = '2005980'::bigint)
+              Buffers: shared hit=4
+  ->  Hash  (cost=1.20..1.20 rows=20 width=14) (actual time=0.004..0.005 rows=20 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+        Buffers: shared hit=1
+        ->  Seq Scan on menu_items m  (cost=0.00..1.20 rows=20 width=14) (actual time=0.001..0.002 rows=20 loops=1)
+              Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=56
+Planning Time: 0.130 ms
+Execution Time: 0.051 ms
+
+=== stand_queue ===
+params: [1]
+SELECT order_id, status, channel, placed_at
+        FROM orders
+        WHERE stand_id = $1 AND status IN ('placed', 'preparing', 'ready')
+        ORDER BY placed_at
+        LIMIT 50
+
+Limit  (cost=40867.61..40873.36 rows=50 width=24) (actual time=43.624..49.128 rows=50 loops=1)
+  Buffers: shared hit=20726
+  ->  Gather Merge  (cost=40867.61..40890.38 rows=198 width=24) (actual time=43.623..49.125 rows=50 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=20726
+        ->  Sort  (cost=39867.60..39868.09 rows=198 width=24) (actual time=42.594..42.596 rows=50 loops=2)
+              Sort Key: placed_at
+              Sort Method: top-N heapsort  Memory: 31kB
+              Buffers: shared hit=20726
+              Worker 0:  Sort Method: top-N heapsort  Memory: 28kB
+              ->  Parallel Seq Scan on orders  (cost=0.00..39861.02 rows=198 width=24) (actual time=27.534..42.546 rows=558 loops=2)
+                    Filter: ((stand_id = 1) AND (status = ANY ('{placed,preparing,ready}'::order_status[])))
+                    Rows Removed by Filter: 1002433
+                    Buffers: shared hit=20689
+Planning:
+  Buffers: shared hit=44
+Planning Time: 0.066 ms
+Execution Time: 49.143 ms
+
+=== sales_report ===
+params: [42]
+SELECT m.name, sum(oi.qty) AS units, sum(oi.qty * oi.unit_price_cents) AS revenue_cents
+        FROM orders o
+        JOIN order_items oi USING (order_id)
+        JOIN menu_items m USING (item_id)
+        WHERE o.game_id = $1 AND o.status <> 'cancelled'
+        GROUP BY m.name
+        ORDER BY revenue_cents DESC
+
+Sort  (cost=109959.94..109959.99 rows=20 width=26) (actual time=242.994..250.620 rows=20 loops=1)
+  Sort Key: (sum((oi.qty * oi.unit_price_cents))) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=28033 read=24649
+  I/O Timings: shared read=18.135
+  ->  Finalize GroupAggregate  (cost=109956.86..109959.51 rows=20 width=26) (actual time=242.975..250.608 rows=20 loops=1)
+        Group Key: m.name
+        Buffers: shared hit=28030 read=24649
+        I/O Timings: shared read=18.135
+        ->  Gather Merge  (cost=109956.86..109959.16 rows=20 width=26) (actual time=242.969..250.598 rows=40 loops=1)
+              Workers Planned: 1
+              Workers Launched: 1
+              Buffers: shared hit=28030 read=24649
+              I/O Timings: shared read=18.135
+              ->  Sort  (cost=108956.85..108956.90 rows=20 width=26) (actual time=241.833..241.836 rows=20 loops=2)
+                    Sort Key: m.name
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=28030 read=24649
+                    I/O Timings: shared read=18.135
+                    Worker 0:  Sort Method: quicksort  Memory: 26kB
+                    ->  Partial HashAggregate  (cost=108956.21..108956.41 rows=20 width=26) (actual time=241.810..241.814 rows=20 loops=2)
+                          Group Key: m.name
+                          Batches: 1  Memory Usage: 24kB
+                          Buffers: shared hit=28022 read=24649
+                          I/O Timings: shared read=18.135
+                          Worker 0:  Batches: 1  Memory Usage: 24kB
+                          ->  Hash Join  (cost=38769.35..108193.08 rows=76313 width=16) (actual time=49.816..236.682 rows=63443 loops=2)
+                                Hash Cond: (oi.item_id = m.item_id)
+                                Buffers: shared hit=28022 read=24649
+                                I/O Timings: shared read=18.135
+                                ->  Parallel Hash Join  (cost=38767.90..107948.86 rows=76313 width=10) (actual time=49.792..232.300 rows=63443 loops=2)
+                                      Hash Cond: (oi.order_id = o.order_id)
+                                      Buffers: shared hit=28006 read=24649
+                                      I/O Timings: shared read=18.135
+                                      ->  Parallel Seq Scan on order_items oi  (cost=0.00..61440.07 rows=2948907 width=18) (actual time=0.031..87.459 rows=2508026 loops=2)
+                                            Buffers: shared hit=7302 read=24649
+                                            I/O Timings: shared read=18.135
+                                      ->  Parallel Hash  (cost=38386.25..38386.25 rows=30532 width=8) (actual time=38.872..38.873 rows=25315 loops=2)
+                                            Buckets: 65536  Batches: 1  Memory Usage: 2528kB
+                                            Buffers: shared hit=20689
+                                            ->  Parallel Seq Scan on orders o  (cost=0.00..38386.25 rows=30532 width=8) (actual time=22.017..36.622 rows=25315 loops=2)
+                                                  Filter: ((status <> 'cancelled'::order_status) AND (game_id = 42))
+                                                  Rows Removed by Filter: 977676
+                                                  Buffers: shared hit=20689
+                                ->  Hash  (cost=1.20..1.20 rows=20 width=14) (actual time=0.010..0.010 rows=20 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=2
+                                      ->  Seq Scan on menu_items m  (cost=0.00..1.20 rows=20 width=14) (actual time=0.004..0.006 rows=20 loops=2)
+                                            Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=56
+Planning Time: 0.221 ms
+Execution Time: 250.676 ms
+
+=== season_report ===
+params: []
+SELECT o.customer_id, count(DISTINCT o.order_id) AS orders,
+               sum(oi.qty * oi.unit_price_cents) AS spent_cents
+        FROM orders o
+        JOIN order_items oi USING (order_id)
+        WHERE o.customer_id IS NOT NULL AND o.status <> 'cancelled'
+        GROUP BY o.customer_id
+        ORDER BY spent_cents DESC
+        LIMIT 100
+
+Limit  (cost=430628.93..430629.18 rows=100 width=24) (actual time=1414.702..1414.712 rows=100 loops=1)
+  Buffers: shared hit=28055 read=24585, temp read=25976 written=25994
+  I/O Timings: shared read=19.259, temp read=20.368 write=88.849
+  ->  Sort  (cost=430628.93..430668.76 rows=15932 width=24) (actual time=1414.701..1414.706 rows=100 loops=1)
+        Sort Key: (sum((oi.qty * oi.unit_price_cents))) DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=28055 read=24585, temp read=25976 written=25994
+        I/O Timings: shared read=19.259, temp read=20.368 write=88.849
+        ->  GroupAggregate  (cost=408382.67..430020.02 rows=15932 width=24) (actual time=1206.211..1406.579 rows=175979 loops=1)
+              Group Key: o.customer_id
+              Buffers: shared hit=28055 read=24585, temp read=25976 written=25994
+              I/O Timings: shared read=19.259, temp read=20.368 write=88.849
+              ->  Sort  (cost=408382.67..412678.27 rows=1718243 width=22) (actual time=1199.088..1305.253 rows=1721400 loops=1)
+                    Sort Key: o.customer_id, o.order_id
+                    Sort Method: external merge  Disk: 57384kB
+                    Buffers: shared hit=28055 read=24585, temp read=25976 written=25994
+                    I/O Timings: shared read=19.259, temp read=20.368 write=88.849
+                    ->  Hash Join  (cost=57710.16..205267.10 rows=1718243 width=22) (actual time=132.570..940.890 rows=1721400 loops=1)
+                          Hash Cond: (oi.order_id = o.order_id)
+                          Buffers: shared hit=28055 read=24585, temp read=18803 written=18803
+                          I/O Timings: shared read=19.259, temp read=15.239 write=67.180
+                          ->  Seq Scan on order_items oi  (cost=0.00..82082.42 rows=5013142 width=14) (actual time=0.010..225.788 rows=5016053 loops=1)
+                                Buffers: shared hit=7366 read=24585
+                                I/O Timings: shared read=19.259
+                          ->  Hash  (cost=45760.10..45760.10 rows=687445 width=16) (actual time=131.910..131.911 rows=688391 loops=1)
+                                Buckets: 262144  Batches: 4  Memory Usage: 10134kB
+                                Buffers: shared hit=20689, temp written=2265
+                                I/O Timings: temp write=9.128
+                                ->  Seq Scan on orders o  (cost=0.00..45760.10 rows=687445 width=16) (actual time=0.003..82.976 rows=688391 loops=1)
+                                      Filter: ((customer_id IS NOT NULL) AND (status <> 'cancelled'::order_status))
+                                      Rows Removed by Filter: 1317590
+                                      Buffers: shared hit=20689
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.173 ms
+Execution Time: 1421.785 ms
+
+=== place_order: decrement inventory ===
+params: [1, 1, 1]
+UPDATE stand_inventory_finished SET qty_ready = qty_ready - $3
+        WHERE stand_id = $1 AND item_id = $2 AND qty_ready >= $3
+
+Update on stand_inventory_finished  (cost=0.14..4.17 rows=0 width=0) (actual time=0.067..0.068 rows=0 loops=1)
+  Buffers: shared hit=10
+  ->  Index Scan using stand_inventory_finished_pkey on stand_inventory_finished  (cost=0.14..4.17 rows=1 width=10) (actual time=0.017..0.018 rows=1 loops=1)
+        Index Cond: ((stand_id = 1) AND (item_id = 1))
+        Filter: (qty_ready >= 1)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.074 ms
+Execution Time: 0.128 ms
+
+=== place_order: insert order ===
+params: [43, 1, None, 'walkup', 500]
+INSERT INTO orders (game_id, stand_id, customer_id, channel, total_cents)
+        VALUES ($1, $2, $3, $4, $5) RETURNING order_id
+
+Insert on orders  (cost=0.00..0.02 rows=1 width=52) (actual time=0.056..0.057 rows=1 loops=1)
+  Buffers: shared hit=19
+  ->  Result  (cost=0.00..0.02 rows=1 width=52) (actual time=0.022..0.022 rows=1 loops=1)
+        Buffers: shared hit=14
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.016 ms
+Trigger for constraint orders_game_id_fkey: time=0.073 calls=1
+Trigger for constraint orders_stand_id_fkey: time=0.083 calls=1
+Trigger for constraint orders_customer_id_fkey: time=0.010 calls=1
+Trigger orders_status_history_ins: time=0.514 calls=1
+Execution Time: 0.756 ms
+
+=== advance_order_status ===
+params: [2005980, 'preparing', 'placed']
+UPDATE orders SET status = $2
+        WHERE order_id = $1 AND status = $3
+
+Update on orders  (cost=0.43..4.45 rows=0 width=0) (actual time=0.136..0.136 rows=0 loops=1)
+  Buffers: shared hit=18
+  ->  Index Scan using orders_pkey on orders  (cost=0.43..4.45 rows=1 width=10) (actual time=0.005..0.005 rows=1 loops=1)
+        Index Cond: (order_id = '2005980'::bigint)
+        Filter: (status = 'placed'::order_status)
+        Buffers: shared hit=4
+Planning Time: 0.023 ms
+Trigger orders_status_history_upd: time=0.056 calls=1
+Trigger orders_status_transition: time=0.101 calls=1
+Execution Time: 0.211 ms
+
+=== restock: lock raw ===
+params: [1, 1]
+SELECT r.ingredient_id, r.qty_on_hand, rc.qty
+        FROM recipes rc
+        JOIN stand_inventory_raw r
+          ON r.stand_id = $1 AND r.ingredient_id = rc.ingredient_id
+        WHERE rc.item_id = $2
+        ORDER BY r.ingredient_id
+        FOR UPDATE OF r
+
+LockRows  (cost=5.73..5.75 rows=1 width=27) (actual time=0.026..0.027 rows=1 loops=1)
+  Buffers: shared hit=4
+  ->  Sort  (cost=5.73..5.74 rows=1 width=27) (actual time=0.024..0.025 rows=1 loops=1)
+        Sort Key: r.ingredient_id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=3
+        ->  Hash Join  (cost=1.41..5.72 rows=1 width=27) (actual time=0.020..0.023 rows=1 loops=1)
+              Hash Cond: (r.ingredient_id = rc.ingredient_id)
+              Buffers: shared hit=3
+              ->  Seq Scan on stand_inventory_raw r  (cost=0.00..4.25 rows=18 width=16) (actual time=0.004..0.016 rows=18 loops=1)
+                    Filter: (stand_id = 1)
+                    Rows Removed by Filter: 162
+                    Buffers: shared hit=2
+              ->  Hash  (cost=1.40..1.40 rows=1 width=15) (actual time=0.004..0.004 rows=1 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on recipes rc  (cost=0.00..1.40 rows=1 width=15) (actual time=0.002..0.003 rows=1 loops=1)
+                          Filter: (item_id = 1)
+                          Rows Removed by Filter: 31
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=60
+Planning Time: 0.108 ms
+Execution Time: 0.045 ms
