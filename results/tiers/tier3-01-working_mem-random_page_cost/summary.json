@@ -1,0 +1,968 @@
+{
+  "run": {
+    "name": "tier3-01-working_mem-random_page_cost",
+    "args": {
+      "name": "tier3-01-working_mem-random_page_cost",
+      "load": "1",
+      "trials": 3,
+      "warmup": 120.0,
+      "duration": 300.0,
+      "apply": [],
+      "plant": [],
+      "s_item": 1.1,
+      "s_stand": 0.8,
+      "s_customer": 0.9,
+      "mix": null,
+      "pool": 40,
+      "max_inflight": 5000,
+      "seed": 374,
+      "dsn": "postgresql://concessions:concessions@127.0.0.1:5433/concessions",
+      "snapshot": "concessions_golden",
+      "bench_db": "concessions_bench",
+      "results_dir": "results/tiers",
+      "note": "tier 3 (limits in tiers/tier3.json), attempt attempts/tier3/01-working_mem-random_page_cost.conf",
+      "no_raw": false,
+      "force": false
+    },
+    "mix": {
+      "browse_menu": 40.0,
+      "check_order_status": 30.0,
+      "place_order": 15.0,
+      "advance_order_status": 10.0,
+      "stand_queue": 1.5,
+      "restock": 1.5,
+      "sales_report": 0.25,
+      "season_report": 0.1
+    },
+    "env": {
+      "started_utc": "2026-12-10T23:39:50+00:00",
+      "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier3-01-working_mem-random_page_cost --load 1 --trials 3 --warmup 120 --duration 300 --note tier 3 (limits in tiers/tier3.json), attempt attempts/tier3/01-working_mem-random_page_cost.conf",
+      "git_commit": "170ee07",
+      "git_dirty": true,
+      "host": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "node": "Tates-PC",
+        "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+        "cpu_count": 16,
+        "ram_gb": 31.1,
+        "python": "3.14.6"
+      }
+    },
+    "postgres": {
+      "version": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+      "non_default_settings": [
+        {
+          "name": "DateStyle",
+          "setting": "ISO, MDY",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "TimeZone",
+          "setting": "America/New_York",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "autovacuum",
+          "setting": "on",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "autovacuum_analyze_scale_factor",
+          "setting": "0.1",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "autovacuum_naptime",
+          "setting": "60",
+          "unit": "s",
+          "source": "configuration file"
+        },
+        {
+          "name": "autovacuum_vacuum_scale_factor",
+          "setting": "0.1",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "bgwriter_lru_maxpages",
+          "setting": "200",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "checkpoint_completion_target",
+          "setting": "0.8",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "checkpoint_timeout",
+          "setting": "600",
+          "unit": "s",
+          "source": "configuration file"
+        },
+        {
+          "name": "cluster_name",
+          "setting": "16/main",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "default_text_search_config",
+          "setting": "pg_catalog.english",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "dynamic_shared_memory_type",
+          "setting": "posix",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "effective_cache_size",
+          "setting": "262144",
+          "unit": "8kB",
+          "source": "configuration file"
+        },
+        {
+          "name": "effective_io_concurrency",
+          "setting": "100",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "external_pid_file",
+          "setting": "/var/run/postgresql/16-main.pid",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "jit",
+          "setting": "off",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "lc_messages",
+          "setting": "C.UTF-8",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "lc_monetary",
+          "setting": "C.UTF-8",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "lc_numeric",
+          "setting": "C.UTF-8",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "lc_time",
+          "setting": "C.UTF-8",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "log_line_prefix",
+          "setting": "%m [%p] %q%u@%d ",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "log_min_duration_statement",
+          "setting": "1000",
+          "unit": "ms",
+          "source": "configuration file"
+        },
+        {
+          "name": "log_timezone",
+          "setting": "America/New_York",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "maintenance_work_mem",
+          "setting": "262144",
+          "unit": "kB",
+          "source": "configuration file"
+        },
+        {
+          "name": "max_connections",
+          "setting": "100",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "max_parallel_workers",
+          "setting": "3",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "max_parallel_workers_per_gather",
+          "setting": "2",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "max_wal_size",
+          "setting": "2048",
+          "unit": "MB",
+          "source": "configuration file"
+        },
+        {
+          "name": "min_wal_size",
+          "setting": "80",
+          "unit": "MB",
+          "source": "configuration file"
+        },
+        {
+          "name": "pg_stat_statements.track",
+          "setting": "all",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "port",
+          "setting": "5433",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "random_page_cost",
+          "setting": "1.25",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "shared_buffers",
+          "setting": "98304",
+          "unit": "8kB",
+          "source": "configuration file"
+        },
+        {
+          "name": "shared_preload_libraries",
+          "setting": "pg_stat_statements",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "ssl",
+          "setting": "on",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "ssl_cert_file",
+          "setting": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "ssl_key_file",
+          "setting": "/etc/ssl/private/ssl-cert-snakeoil.key",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "synchronous_commit",
+          "setting": "on",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "track_activity_query_size",
+          "setting": "2048",
+          "unit": "B",
+          "source": "configuration file"
+        },
+        {
+          "name": "track_io_timing",
+          "setting": "on",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "unix_socket_directories",
+          "setting": "/var/run/postgresql",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "wal_buffers",
+          "setting": "2048",
+          "unit": "8kB",
+          "source": "configuration file"
+        },
+        {
+          "name": "wal_level",
+          "setting": "replica",
+          "unit": null,
+          "source": "configuration file"
+        },
+        {
+          "name": "work_mem",
+          "setting": "13500",
+          "unit": "kB",
+          "source": "configuration file"
+        }
+      ]
+    },
+    "loads": {
+      "1x": {
+        "target_rate_tps": 54.63888888888889,
+        "warnings": [],
+        "stability": {
+          "overall_p95_spread_pct": 1.5,
+          "verdict": "Stable enough to tune against."
+        }
+      }
+    }
+  },
+  "by_load": {
+    "1x": {
+      "trials": 3,
+      "throughput_tps": {
+        "median": 54.96,
+        "min": 54.51,
+        "max": 55.07,
+        "n": 3
+      },
+      "error_rate": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "client_lag_p99_ms": {
+        "median": 0.052,
+        "min": 0.049,
+        "max": 0.052,
+        "n": 3
+      },
+      "per_txn": {
+        "overall": {
+          "requests_per_trial": {
+            "median": 16487.0,
+            "min": 16352,
+            "max": 16521,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 0.751,
+            "min": 0.75,
+            "max": 0.752,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 3.385,
+            "min": 3.367,
+            "max": 3.418,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 35.443,
+            "min": 35.323,
+            "max": 37.772,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 621.964,
+            "min": 590.883,
+            "max": 802.329,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 0.728,
+            "min": 0.727,
+            "max": 0.729,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 3.362,
+            "min": 3.345,
+            "max": 3.395,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 35.419,
+            "min": 35.308,
+            "max": 37.752,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 621.943,
+            "min": 590.862,
+            "max": 802.3,
+            "n": 3
+          }
+        },
+        "browse_menu": {
+          "requests_per_trial": {
+            "median": 6665.0,
+            "min": 6610,
+            "max": 6817,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 0.704,
+            "min": 0.701,
+            "max": 0.705,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 0.888,
+            "min": 0.886,
+            "max": 0.889,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 1.056,
+            "min": 1.041,
+            "max": 1.06,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 4.364,
+            "min": 3.985,
+            "max": 35.447,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 0.682,
+            "min": 0.682,
+            "max": 0.685,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 0.862,
+            "min": 0.861,
+            "max": 0.864,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 1.026,
+            "min": 1.014,
+            "max": 1.031,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 4.342,
+            "min": 3.975,
+            "max": 35.417,
+            "n": 3
+          }
+        },
+        "check_order_status": {
+          "requests_per_trial": {
+            "median": 5015.0,
+            "min": 4921,
+            "max": 5104,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 0.7,
+            "min": 0.698,
+            "max": 0.703,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 0.875,
+            "min": 0.874,
+            "max": 0.879,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 1.033,
+            "min": 1.02,
+            "max": 1.036,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 3.359,
+            "min": 2.895,
+            "max": 20.669,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 0.681,
+            "min": 0.678,
+            "max": 0.683,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 0.849,
+            "min": 0.848,
+            "max": 0.853,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 1.008,
+            "min": 0.982,
+            "max": 1.009,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 3.332,
+            "min": 2.876,
+            "max": 20.655,
+            "n": 3
+          }
+        },
+        "place_order": {
+          "requests_per_trial": {
+            "median": 2518.0,
+            "min": 2505,
+            "max": 2535,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 2.897,
+            "min": 2.89,
+            "max": 2.933,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 3.943,
+            "min": 3.932,
+            "max": 4.033,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 4.794,
+            "min": 4.524,
+            "max": 8.519,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 21.203,
+            "min": 12.911,
+            "max": 41.618,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 2.874,
+            "min": 2.87,
+            "max": 2.911,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 3.924,
+            "min": 3.907,
+            "max": 4.012,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 4.776,
+            "min": 4.501,
+            "max": 8.498,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 21.183,
+            "min": 12.893,
+            "max": 41.582,
+            "n": 3
+          }
+        },
+        "advance_order_status": {
+          "requests_per_trial": {
+            "median": 1687.0,
+            "min": 1642,
+            "max": 1699,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 1.309,
+            "min": 1.306,
+            "max": 1.309,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 1.706,
+            "min": 1.661,
+            "max": 1.733,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 2.994,
+            "min": 2.689,
+            "max": 6.735,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 12.349,
+            "min": 7.74,
+            "max": 37.069,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 1.288,
+            "min": 1.282,
+            "max": 1.288,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 1.679,
+            "min": 1.635,
+            "max": 1.7,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 2.958,
+            "min": 2.668,
+            "max": 6.721,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 12.336,
+            "min": 7.581,
+            "max": 37.043,
+            "n": 3
+          }
+        },
+        "stand_queue": {
+          "requests_per_trial": {
+            "median": 246.0,
+            "min": 223,
+            "max": 272,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 35.021,
+            "min": 34.952,
+            "max": 37.218,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 46.696,
+            "min": 41.763,
+            "max": 47.015,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 55.972,
+            "min": 54.729,
+            "max": 74.422,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 80.71,
+            "min": 71.797,
+            "max": 110.724,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 34.996,
+            "min": 34.935,
+            "max": 37.191,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 46.677,
+            "min": 41.74,
+            "max": 46.995,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 55.936,
+            "min": 54.694,
+            "max": 74.407,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 80.69,
+            "min": 71.778,
+            "max": 110.698,
+            "n": 3
+          }
+        },
+        "restock": {
+          "requests_per_trial": {
+            "median": 248.0,
+            "min": 220,
+            "max": 251,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 2.484,
+            "min": 2.442,
+            "max": 2.522,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 3.699,
+            "min": 3.471,
+            "max": 4.007,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 4.239,
+            "min": 4.189,
+            "max": 7.291,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 5.771,
+            "min": 4.435,
+            "max": 10.825,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 2.465,
+            "min": 2.42,
+            "max": 2.497,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 3.686,
+            "min": 3.454,
+            "max": 3.983,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 4.185,
+            "min": 4.174,
+            "max": 7.273,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 5.75,
+            "min": 4.408,
+            "max": 10.8,
+            "n": 3
+          }
+        },
+        "sales_report": {
+          "requests_per_trial": {
+            "median": 40.0,
+            "min": 37,
+            "max": 44,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 53.672,
+            "min": 52.744,
+            "max": 55.509,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 73.782,
+            "min": 69.072,
+            "max": 76.251,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 78.597,
+            "min": 77.628,
+            "max": 93.918,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 83.622,
+            "min": 78.616,
+            "max": 106.486,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 53.651,
+            "min": 52.725,
+            "max": 55.486,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 73.77,
+            "min": 69.017,
+            "max": 76.229,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 78.581,
+            "min": 77.613,
+            "max": 93.893,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 83.606,
+            "min": 78.602,
+            "max": 106.47,
+            "n": 3
+          }
+        },
+        "season_report": {
+          "requests_per_trial": {
+            "median": 19.0,
+            "min": 13,
+            "max": 29,
+            "n": 3
+          },
+          "errors_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "out_of_stock_per_trial": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "latency_ms.p50": {
+            "median": 535.792,
+            "min": 535.13,
+            "max": 538.153,
+            "n": 3
+          },
+          "latency_ms.p95": {
+            "median": 589.406,
+            "min": 577.029,
+            "max": 767.331,
+            "n": 3
+          },
+          "latency_ms.p99": {
+            "median": 615.452,
+            "min": 588.112,
+            "max": 801.575,
+            "n": 3
+          },
+          "latency_ms.max": {
+            "median": 621.964,
+            "min": 590.883,
+            "max": 802.329,
+            "n": 3
+          },
+          "service_ms.p50": {
+            "median": 535.771,
+            "min": 535.106,
+            "max": 538.14,
+            "n": 3
+          },
+          "service_ms.p95": {
+            "median": 589.386,
+            "min": 577.009,
+            "max": 767.309,
+            "n": 3
+          },
+          "service_ms.p99": {
+            "median": 615.431,
+            "min": 588.092,
+            "max": 801.547,
+            "n": 3
+          },
+          "service_ms.max": {
+            "median": 621.943,
+            "min": 590.862,
+            "max": 802.3,
+            "n": 3
+          }
+        }
+      }
+    }
+  }
+}

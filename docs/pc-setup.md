@@ -150,12 +150,23 @@ They land in `report\results.csv` and `report\*.png`.
 
 ## Each new attempt
 
+The design is a 2x2 on two knobs per tier (`work_mem` and `random_page_cost`): attempt 01 changes both
+(`01-working_mem-random_page_cost`), and 02 and 03 change each alone (see `docs/tier-study-plan.md`). Every knob value must stay inside that tier's ceiling, which is 66%
+of the way to the next tier's default. The ceiling table and the values to use are in the same file.
+
 1. Copy the tier's previous file, for example
    `attempts\tier4\00-default.conf` to `attempts\tier4\01-work-mem.conf`.
 2. Edit the knobs and fill in the `# prediction:` and `# reasoning:` lines. The run refuses to
    start while either is blank. Every knob stays listed.
 3. `python run_tier.py --tier 4 --attempt 01-work-mem`
 4. `python report\collect.py`
+
+To run one attempt on several tiers in a row, with preflight checks and a memory-kill check after
+each tier (Tier 1 asks for Enter first, so run it attended):
+```powershell
+python scripts\run_attempt.py --attempt 02-work_mem --tiers 4 2
+python scripts\run_attempt.py --attempt 02-work_mem --check-only   # checks only, runs nothing
+```
 
 Keep the two digit number at the start of each name, because the charts use it.
 
