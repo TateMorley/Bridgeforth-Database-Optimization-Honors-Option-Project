@@ -98,45 +98,28 @@ What this means for this workload:
   prediction to test. Tiers 3, 2 and 1 cannot clear it under the rule, so how much of the spill each
   one recovers is itself a result.
 
-## Experiment design (Dec 10): two knobs, 2x2
+## Experiment design (Dec 12): five attempts after the baseline
 
-The original plan of 8 attempts per tier (108 trials, about 13 hours) is replaced by a small
-factorial design on two knobs per tier, so each comparison changes as little as possible without
-needing a huge number of runs.
+This replaces the Dec 10 plan (a 2x2 on `work_mem` and `random_page_cost`), which itself replaced a
+plan of 8 attempts per tier. The knobs actually run are listed below. `notes/10/attempt-lineage.md`
+has the exact values.
 
-| Attempt | File | Change from `00-default` |
-|---|---|---|
-| 00 | `00-default` | none (baseline, done) |
-| 01 | `01-working_mem-random_page_cost` | A and B together (done on all tiers, Dec 10) |
-| 02 | `02-work_mem` | knob A only (planned) |
-| 03 | `03-random_page_cost` | knob B only (planned) |
+| Attempt | Base | Change | State |
+|---|---|---|---|
+| 00 | none | baseline | done |
+| 01 | 00 | `work_mem` and `random_page_cost` | done |
+| 02 | 00 | `work_mem` and `checkpoint_completion_target` | done |
+| 03 | 01 | `bgwriter_lru_maxpages` and `effective_io_concurrency` | done |
+| 04 | 00 | `work_mem` halfway and `wal_buffers` | planned |
+| 05 | 00 | every knob with room, to its ceiling | planned, last |
 
-- Knob A is `work_mem`, the main variable of the study. Knob B is `random_page_cost` (tentative).
-  `max_parallel_workers_per_gather`, the first choice for B, has no room under the ceiling rule.
-  B is expected to do little on the cached tiers, so a no-change result is a legitimate finding.
-  Tiers 2 and 1 read the most from disk and are where it is most likely to matter.
-- Values sit at the ceiling or just inside it:
-
-| Tier | work_mem | random_page_cost |
-|---|---|---|
-| 1 | 3000kB | 2.7 |
-| 2 | 6700kB | 1.7 |
-| 3 | 13500kB | 1.25 |
-| 4 | 21700kB | 0.85 |
-
-- Compare 01, 02 and 03 each against `00-default`, and 01 against 02 and 03. If 01 is not about the
-  sum of 02 and 03, that is an interaction. Attempt 01 was run first, as the combined change, so 02
-  and 03 are the single-knob controls that let a result be credited to one knob.
+- `work_mem` has three points per tier: 00, 04 (halfway) and 02 (ceiling).
 - Everything else stays fixed: 1x load, the Dec 9 mix, 3 trials of 120 s warm-up and 300 s measured.
-- Tier 1 runs last and attended, and is judged first on how many of its 3 trials survive.
-- Optional 04: a second `work_mem` level per tier, halfway between the start and the ceiling, so the
-  time against `work_mem` line has three points.
-- Cost: about 25 minutes per configuration per tier. Attempt 01 took about 100 minutes for four tiers.
-  Attempts 02 and 03 on Tiers 4 and 2 are about 100 minutes more.
+- Tier 1 runs attended, and is judged first on how many of its 3 trials survive.
 
 ## Method
 1. Run each tier's `00-default` first. It is that tier's control.
-2. Run the three attempts per tier from Experiment design (01, 02, 03), one after another. Every
+2. Run the attempts from Experiment design in order. Every
    knob value must be inside that tier's ceiling.
 3. Every attempt file lists all 10 knobs. Review each one, and state a prediction and a reason
    before running. `run_tier.py` refuses to run if either is blank.
@@ -147,12 +130,11 @@ needing a huge number of runs.
    knob, change only that knob from an earlier attempt.
 
 ## Size
-4 tiers x 4 configurations x 3 trials = 48 trials. 24 are done (baselines and attempt 01), so 24 remain
-if attempts 02 and 03 run on every tier: about 3.3 hours at one load level.
+4 tiers x 6 configurations x 3 trials = 72 trials. 48 are done (00 to 03), so 24 remain (04 and 05):
+about 3 hours at one load level.
 
 ## Final report
-Default performance per tier; the 2x2 results per tier (each knob alone and together, and any
-interaction); time against work_mem; wrong predictions explained with query plans; how far each
+Default performance per tier; the results of each attempt per tier; time against work_mem; wrong predictions explained with query plans; how far each
 tier moved toward the next one under the ceiling rule.
 
 ## Open points
@@ -285,6 +267,29 @@ Caveats:
 
 Next: run `work_mem` alone and `random_page_cost` alone on Tiers 4 and 2 (the two surprises), then
 the same on Tiers 3 and 1 if time allows. Rerun a baseline in the same session if drift matters.
+
+## Status as of Dec 12
+
+Attempts 02 and 03 are done on all four tiers, 3 trials each, with no errors. Median p95:
+
+| Tier | Attempt | Overall | season_report | sales_report |
+|---|---|---|---|---|
+| 4 | 02 | 3.62 ms | 1,002 ms | 57 ms |
+| 4 | 03 | 3.55 ms | 981 ms | 57 ms |
+| 3 | 02 | 3.40 ms | 608 ms | 74 ms |
+| 3 | 03 | 3.45 ms | 627 ms | 73 ms |
+| 2 | 02 | 3.54 ms | 1,979 ms | 218 ms |
+| 2 | 03 | 3.64 ms | 1,270 ms | 84 ms |
+| 1 | 02 | 50.8 ms | 10,694 ms | 4,265 ms |
+| 1 | 03 | 37.8 ms | 6,906 ms | 2,388 ms |
+
+- 02 reproduced the slow Tier 4 `season_report` without the `random_page_cost` change, which points to
+  `work_mem`. On Tier 2 its `sales_report` stayed slow, which credits 01's gain there to
+  `random_page_cost`.
+- 03 showed no measurable change from 01, as predicted. Temp file use was identical on every tier.
+- Best so far: 01 on Tiers 1 and 2 (03 ties it), the default on Tier 4, no clear winner on Tier 3.
+
+Next: 04, then 05.
 
 ## How the code works
 | Code | What happens under the hood |
