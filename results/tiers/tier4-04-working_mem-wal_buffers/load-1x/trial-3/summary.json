@@ -1,0 +1,404 @@
+{
+  "duration_s": 300.0,
+  "throughput_tps": 55.07,
+  "error_rate": 0.0,
+  "shed": 0,
+  "client_lag_ms": {
+    "p50": 0.014,
+    "p95": 0.022,
+    "p99": 0.044,
+    "max": 0.298
+  },
+  "overall": {
+    "requests": 16521,
+    "outcomes": {
+      "ok": 16521,
+      "out_of_stock": 0,
+      "noop": 0,
+      "error": 0,
+      "shed": 0,
+      "timeout": 0
+    },
+    "latency_ms": {
+      "p50": 0.76,
+      "p95": 3.638,
+      "p99": 35.653,
+      "max": 578.314
+    },
+    "service_ms": {
+      "p50": 0.737,
+      "p95": 3.62,
+      "p99": 35.633,
+      "max": 578.294
+    }
+  },
+  "per_txn": {
+    "browse_menu": {
+      "requests": 6610,
+      "outcomes": {
+        "ok": 6610,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 0.712,
+        "p95": 0.907,
+        "p99": 1.066,
+        "max": 5.847
+      },
+      "service_ms": {
+        "p50": 0.692,
+        "p95": 0.879,
+        "p99": 1.031,
+        "max": 5.826
+      }
+    },
+    "check_order_status": {
+      "requests": 5104,
+      "outcomes": {
+        "ok": 5104,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 0.708,
+        "p95": 0.911,
+        "p99": 1.079,
+        "max": 3.951
+      },
+      "service_ms": {
+        "p50": 0.688,
+        "p95": 0.886,
+        "p99": 1.049,
+        "max": 3.937
+      }
+    },
+    "place_order": {
+      "requests": 2535,
+      "outcomes": {
+        "ok": 2535,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 2.967,
+        "p95": 4.896,
+        "p99": 9.994,
+        "max": 86.878
+      },
+      "service_ms": {
+        "p50": 2.947,
+        "p95": 4.844,
+        "p99": 9.979,
+        "max": 86.853
+      }
+    },
+    "advance_order_status": {
+      "requests": 1699,
+      "outcomes": {
+        "ok": 1699,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 1.336,
+        "p95": 2.259,
+        "p99": 8.152,
+        "max": 131.185
+      },
+      "service_ms": {
+        "p50": 1.314,
+        "p95": 2.239,
+        "p99": 8.127,
+        "max": 131.172
+      }
+    },
+    "stand_queue": {
+      "requests": 272,
+      "outcomes": {
+        "ok": 272,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 34.984,
+        "p95": 47.502,
+        "p99": 59.814,
+        "max": 97.873
+      },
+      "service_ms": {
+        "p50": 34.972,
+        "p95": 47.478,
+        "p99": 59.786,
+        "max": 97.835
+      }
+    },
+    "restock": {
+      "requests": 251,
+      "outcomes": {
+        "ok": 251,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 2.548,
+        "p95": 4.872,
+        "p99": 8.921,
+        "max": 29.283
+      },
+      "service_ms": {
+        "p50": 2.528,
+        "p95": 4.851,
+        "p99": 8.907,
+        "max": 29.264
+      }
+    },
+    "sales_report": {
+      "requests": 37,
+      "outcomes": {
+        "ok": 37,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 51.835,
+        "p95": 60.615,
+        "p99": 61.388,
+        "max": 61.697
+      },
+      "service_ms": {
+        "p50": 51.823,
+        "p95": 60.57,
+        "p99": 61.363,
+        "max": 61.673
+      }
+    },
+    "season_report": {
+      "requests": 13,
+      "outcomes": {
+        "ok": 13,
+        "out_of_stock": 0,
+        "noop": 0,
+        "error": 0,
+        "shed": 0,
+        "timeout": 0
+      },
+      "latency_ms": {
+        "p50": 550.283,
+        "p95": 575.56,
+        "p99": 577.763,
+        "max": 578.314
+      },
+      "service_ms": {
+        "p50": 550.269,
+        "p95": 575.539,
+        "p99": 577.743,
+        "max": 578.294
+      }
+    }
+  },
+  "engine": {
+    "target_rate_tps": 54.63888888888889,
+    "scheduled": 23158,
+    "errors_by_type": {},
+    "outcome_names": [
+      "ok",
+      "out_of_stock",
+      "noop",
+      "error",
+      "shed",
+      "timeout"
+    ],
+    "txn_names": [
+      "browse_menu",
+      "check_order_status",
+      "place_order",
+      "advance_order_status",
+      "stand_queue",
+      "restock",
+      "sales_report",
+      "season_report"
+    ]
+  },
+  "db_before": {
+    "database": {
+      "xact_commit": 12164,
+      "xact_rollback": 0,
+      "deadlocks": 0,
+      "blks_read": 59764,
+      "blks_hit": 6463143,
+      "temp_files": 23,
+      "temp_bytes": 449781760,
+      "tup_returned": 290853508,
+      "tup_fetched": 2305998,
+      "tup_inserted": 4782,
+      "tup_updated": 3144,
+      "conflicts": 0
+    },
+    "tables": {
+      "stand_inventory_raw": {
+        "n_live_tup": 0,
+        "n_dead_tup": 13,
+        "n_tup_upd": 127,
+        "n_tup_hot_upd": 127,
+        "seq_scan": 0,
+        "idx_scan": 174,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 65536
+      },
+      "stand_inventory_finished": {
+        "n_live_tup": 0,
+        "n_dead_tup": 167,
+        "n_tup_upd": 2416,
+        "n_tup_hot_upd": 2416,
+        "seq_scan": 0,
+        "idx_scan": 4732,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 65536
+      },
+      "orders": {
+        "n_live_tup": 926,
+        "n_dead_tup": 102,
+        "n_tup_upd": 601,
+        "n_tup_hot_upd": 595,
+        "seq_scan": 375,
+        "idx_scan": 6241,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 214351872
+      },
+      "order_items": {
+        "n_live_tup": 2329,
+        "n_dead_tup": 0,
+        "n_tup_upd": 0,
+        "n_tup_hot_upd": 0,
+        "seq_scan": 23,
+        "idx_scan": 874962,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 419479552
+      },
+      "order_status_history": {
+        "n_live_tup": 1527,
+        "n_dead_tup": 0,
+        "n_tup_upd": 0,
+        "n_tup_hot_upd": 0,
+        "seq_scan": 0,
+        "idx_scan": 0,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 659316736
+      }
+    }
+  },
+  "db_after": {
+    "database": {
+      "xact_commit": 48201,
+      "xact_rollback": 0,
+      "deadlocks": 0,
+      "blks_read": 66977,
+      "blks_hit": 21189525,
+      "temp_files": 63,
+      "temp_bytes": 1230856192,
+      "tup_returned": 1020847195,
+      "tup_fetched": 6990501,
+      "tup_inserted": 18482,
+      "tup_updated": 12171,
+      "conflicts": 0
+    },
+    "tables": {
+      "stand_inventory_raw": {
+        "n_live_tup": 0,
+        "n_dead_tup": 66,
+        "n_tup_upd": 520,
+        "n_tup_hot_upd": 519,
+        "seq_scan": 0,
+        "idx_scan": 694,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 65536
+      },
+      "stand_inventory_finished": {
+        "n_live_tup": 0,
+        "n_dead_tup": 434,
+        "n_tup_upd": 9259,
+        "n_tup_hot_upd": 9259,
+        "seq_scan": 0,
+        "idx_scan": 18527,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 65536
+      },
+      "orders": {
+        "n_live_tup": 3589,
+        "n_dead_tup": 220,
+        "n_tup_upd": 2392,
+        "n_tup_hot_upd": 2361,
+        "seq_scan": 1355,
+        "idx_scan": 24491,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 214638592
+      },
+      "order_items": {
+        "n_live_tup": 8912,
+        "n_dead_tup": 0,
+        "n_tup_upd": 0,
+        "n_tup_hot_upd": 0,
+        "seq_scan": 63,
+        "idx_scan": 2636309,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 419995648
+      },
+      "order_status_history": {
+        "n_live_tup": 5981,
+        "n_dead_tup": 0,
+        "n_tup_upd": 0,
+        "n_tup_hot_upd": 0,
+        "seq_scan": 0,
+        "idx_scan": 0,
+        "autovacuum_count": 0,
+        "autoanalyze_count": 0,
+        "total_bytes": 659439616
+      }
+    }
+  },
+  "db_delta": {
+    "xact_commit": 36037,
+    "xact_rollback": 0,
+    "deadlocks": 0,
+    "blks_read": 7213,
+    "blks_hit": 14726382,
+    "temp_files": 40,
+    "temp_bytes": 781074432,
+    "tup_returned": 729993687,
+    "tup_fetched": 4684503,
+    "tup_inserted": 13700,
+    "tup_updated": 9027,
+    "conflicts": 0
+  }
+}
