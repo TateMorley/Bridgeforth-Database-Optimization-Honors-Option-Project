@@ -1,0 +1,329 @@
+{
+  "name": "tier3-05-all_values_maxed",
+  "args": {
+    "name": "tier3-05-all_values_maxed",
+    "load": "1",
+    "trials": 3,
+    "warmup": 120.0,
+    "duration": 300.0,
+    "apply": [],
+    "plant": [],
+    "s_item": 1.1,
+    "s_stand": 0.8,
+    "s_customer": 0.9,
+    "mix": null,
+    "pool": 40,
+    "max_inflight": 5000,
+    "seed": 374,
+    "dsn": "postgresql://concessions:concessions@127.0.0.1:5433/concessions",
+    "snapshot": "concessions_golden",
+    "bench_db": "concessions_bench",
+    "results_dir": "results/tiers",
+    "note": "tier 3 (limits in tiers/tier3.json), attempt attempts/tier3/05-all_values_maxed.conf",
+    "no_raw": false,
+    "force": false
+  },
+  "mix": {
+    "browse_menu": 40.0,
+    "check_order_status": 30.0,
+    "place_order": 15.0,
+    "advance_order_status": 10.0,
+    "stand_queue": 1.5,
+    "restock": 1.5,
+    "sales_report": 0.25,
+    "season_report": 0.1
+  },
+  "env": {
+    "started_utc": "2026-12-14T03:25:42+00:00",
+    "command": "C:\\Users\\Tatem\\Documents\\honors_option\\Bridgeforth-Database-Optimization-Honors-Option-Project\\loadgen\\bench.py --dsn postgresql://concessions:concessions@127.0.0.1:5433/concessions --results-dir results/tiers --name tier3-05-all_values_maxed --load 1 --trials 3 --warmup 120 --duration 300 --note tier 3 (limits in tiers/tier3.json), attempt attempts/tier3/05-all_values_maxed.conf",
+    "git_commit": "a2ca59b",
+    "git_dirty": true,
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "node": "Tates-PC",
+      "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+      "cpu_count": 16,
+      "ram_gb": 31.1,
+      "python": "3.14.6"
+    }
+  },
+  "postgres": {
+    "version": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "non_default_settings": [
+      {
+        "name": "DateStyle",
+        "setting": "ISO, MDY",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "TimeZone",
+        "setting": "America/New_York",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "autovacuum",
+        "setting": "on",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "autovacuum_analyze_scale_factor",
+        "setting": "0.1",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "autovacuum_naptime",
+        "setting": "60",
+        "unit": "s",
+        "source": "configuration file"
+      },
+      {
+        "name": "autovacuum_vacuum_scale_factor",
+        "setting": "0.067",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "bgwriter_lru_maxpages",
+        "setting": "332",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "checkpoint_completion_target",
+        "setting": "0.86",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "checkpoint_timeout",
+        "setting": "798",
+        "unit": "s",
+        "source": "configuration file"
+      },
+      {
+        "name": "cluster_name",
+        "setting": "16/main",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "default_text_search_config",
+        "setting": "pg_catalog.english",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "dynamic_shared_memory_type",
+        "setting": "posix",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "effective_cache_size",
+        "setting": "262144",
+        "unit": "8kB",
+        "source": "configuration file"
+      },
+      {
+        "name": "effective_io_concurrency",
+        "setting": "166",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "external_pid_file",
+        "setting": "/var/run/postgresql/16-main.pid",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "jit",
+        "setting": "off",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "lc_messages",
+        "setting": "C.UTF-8",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "lc_monetary",
+        "setting": "C.UTF-8",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "lc_numeric",
+        "setting": "C.UTF-8",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "lc_time",
+        "setting": "C.UTF-8",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "log_line_prefix",
+        "setting": "%m [%p] %q%u@%d ",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "log_min_duration_statement",
+        "setting": "1000",
+        "unit": "ms",
+        "source": "configuration file"
+      },
+      {
+        "name": "log_timezone",
+        "setting": "America/New_York",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "setting": "262144",
+        "unit": "kB",
+        "source": "configuration file"
+      },
+      {
+        "name": "max_connections",
+        "setting": "100",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "max_parallel_workers",
+        "setting": "3",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "setting": "2",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "max_wal_size",
+        "setting": "3399",
+        "unit": "MB",
+        "source": "configuration file"
+      },
+      {
+        "name": "min_wal_size",
+        "setting": "80",
+        "unit": "MB",
+        "source": "configuration file"
+      },
+      {
+        "name": "pg_stat_statements.track",
+        "setting": "all",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "port",
+        "setting": "5433",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "random_page_cost",
+        "setting": "1.25",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "shared_buffers",
+        "setting": "98304",
+        "unit": "8kB",
+        "source": "configuration file"
+      },
+      {
+        "name": "shared_preload_libraries",
+        "setting": "pg_stat_statements",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "ssl",
+        "setting": "on",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "ssl_cert_file",
+        "setting": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "ssl_key_file",
+        "setting": "/etc/ssl/private/ssl-cert-snakeoil.key",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "synchronous_commit",
+        "setting": "on",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "track_activity_query_size",
+        "setting": "2048",
+        "unit": "B",
+        "source": "configuration file"
+      },
+      {
+        "name": "track_io_timing",
+        "setting": "on",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "unix_socket_directories",
+        "setting": "/var/run/postgresql",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "wal_buffers",
+        "setting": "6016",
+        "unit": "8kB",
+        "source": "configuration file"
+      },
+      {
+        "name": "wal_level",
+        "setting": "replica",
+        "unit": null,
+        "source": "configuration file"
+      },
+      {
+        "name": "work_mem",
+        "setting": "13500",
+        "unit": "kB",
+        "source": "configuration file"
+      }
+    ]
+  },
+  "loads": {
+    "1x": {
+      "target_rate_tps": 54.63888888888889,
+      "warnings": [],
+      "stability": {
+        "overall_p95_spread_pct": 1.9,
+        "verdict": "Stable enough to tune against."
+      }
+    }
+  }
+}
