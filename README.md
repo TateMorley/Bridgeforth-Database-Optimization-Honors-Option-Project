@@ -46,7 +46,7 @@ At 21.7 MB of `work_mem` the join's hash table fit in memory, so the planner dro
 
 ## Schema
 
-![Database schema](report/figures/00-schema.png)
+![Database schema](report/figures/00-schema.svg)
 
 ## Layout
 
@@ -74,7 +74,7 @@ each tier's CPU and memory can be capped, and the load generator runs on Windows
 2. In PowerShell, from the repo folder, create the database, load it and save the snapshot
    (replace `YOUR_POSTGRES_ADMIN_PASSWORD`):
    ```powershell
-   python -m pip install -r loadgen/requirements.txt -r datagen/requirements.txt
+   python -m pip install -r requirements.txt
    python db/setup.py --admin-password YOUR_POSTGRES_ADMIN_PASSWORD
    $db = "postgresql://concessions:concessions@127.0.0.1:5433/concessions"
    python datagen/generate.py --dsn $db --scale 2.0 --truncate
@@ -85,11 +85,10 @@ each tier's CPU and memory can be capped, and the load generator runs on Windows
    python run_tier.py --tier 4 --attempt 00-default
    ```
    Configuration names are the file names in `attempts/tierN/`. Add `--force` to overwrite the committed results.
-4. Rebuild the results table and figures (needs matplotlib, and Graphviz for the schema diagram):
+4. Rebuild the results table and figures (needs matplotlib):
    ```powershell
    python report/collect.py
    python report/make_figures.py
-   python report/make_schema_diagram.py
    ```
 
 ## How a run works

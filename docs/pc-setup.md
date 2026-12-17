@@ -71,7 +71,7 @@ Part C is done, so WSL doesn't shut down.
 
 PowerShell, from the repo folder:
 ```powershell
-python -m pip install -r loadgen/requirements.txt
+python -m pip install -r requirements.txt
 python db/setup.py --admin-password password
 ```
 It should print `created database concessions` and run three migrations. Then load the data
@@ -146,7 +146,7 @@ Then build the table and charts:
 ```powershell
 python report\collect.py
 ```
-They land in `report\results.csv` and `report\*.png`.
+They land in `report\results.csv` and `report\*.svg`.
 
 ## Each new attempt
 
@@ -181,7 +181,7 @@ Keep the two digit number at the start of each name, because the charts use it.
 | `results\tiers\... already exists` | Use a new attempt name, or add `--force` to replace it |
 | Stability over 15% | Close other programs, plug in, rerun |
 | `client lag p99` around 15 ms | The Windows timer fix isn't active; check you are on this repo's `loadgen/engine.py` |
-| Python script says `No module named asyncpg` | `python -m pip install -r loadgen/requirements.txt` |
+| Python script says `No module named asyncpg` | `python -m pip install -r requirements.txt` |
 | WSL feels starved or the PC slows | Lower `memory` or `processors` in `.wslconfig`, then `wsl --shutdown` |
 | `python` not found in Ubuntu | Every Python command except `wsl_apply.py` runs in PowerShell, not Ubuntu |
 | `Could not get lock /var/lib/apt/lists/lock` during bootstrap | Another apt process is running, often right after a restart. Wait for it to finish, then rerun |

@@ -3,7 +3,7 @@
 Loads six seasons (42 home games) of synthetic concessions history.
 
 ```bash
-pip install -r datagen/requirements.txt
+pip install -r requirements.txt
 python datagen/generate.py --scale 0.1 --truncate     # ~100k orders, a few seconds
 python datagen/generate.py --scale 1.0 --truncate     # ~1.0M orders, ~40 s
 ```

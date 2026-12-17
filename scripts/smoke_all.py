@@ -85,7 +85,7 @@ def preflight() -> bool:
             __import__(mod)
             res.append(check(f"python package {mod}", True))
         except ImportError:
-            res.append(check(f"python package {mod}", False, "", "python -m pip install -r loadgen/requirements.txt"))
+            res.append(check(f"python package {mod}", False, "", "python -m pip install -r requirements.txt"))
     cfg = Path(os.environ.get("USERPROFILE", str(Path.home()))) / ".wslconfig"
     res.append(check(".wslconfig exists", cfg.exists(), str(cfg),
                      "create it as in Part A step 2 of docs/pc-setup.md, then `wsl --shutdown`"))

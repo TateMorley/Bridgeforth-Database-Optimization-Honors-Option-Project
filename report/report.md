@@ -8,7 +8,7 @@ This project is a PostgreSQL database for the food and drink concessions at JMU'
 
 The project has three parts. The first is the database itself: twelve tables covering games, concession stands, menus, inventory, customers and orders, loaded with six seasons of synthetic history (about 2 million orders, 5 million order lines and 8 million status changes, or 1.3 GB). The second is a load generator, a program that acts as thousands of fans and stadium staff by sending the database a realistic stream of requests at the rate expected during halftime. The third is a benchmark harness, which configures the server, restores the data to an identical starting state, runs the simulation and records how long every request took.
 
-![Entity relationship diagram of the concessions database](figures/00-schema.png)
+![Entity relationship diagram of the concessions database](figures/00-schema.svg)
 
 *Figure 1. The database schema.*
 
@@ -57,7 +57,7 @@ The load generator reduces all of this to eight kinds of requests, each tied to 
 | `sales_report` | Manager | Totals units and revenue by item for one game | 0.25% |
 | `season_report` | Administrator | Ranks mobile customers by total spending across all six seasons | 0.1% |
 
-![Share of requests by transaction type](figures/01-workload-mix.png)
+![Share of requests by transaction type](figures/01-workload-mix.svg)
 
 *Figure 2. The workload is dominated by small, fast requests. The expensive reports are rare, as they would be in practice throughout the seasons/years.*
 
@@ -195,7 +195,7 @@ Nothing was changed. Each tier ran with its starting values. This is the control
 
 The baselines alone show how differently the same workload behaves across the four tiers.
 
-![Baseline p95 latency for each transaction type on each tier](figures/02-baseline-by-transaction.png)
+![Baseline p95 latency for each transaction type on each tier](figures/02-baseline-by-transaction.svg)
 
 *Figure 3. Baseline p95 latency by request type. Note that the horizontal axis is logarithmic, so each gridline is ten times the previous one.*
 
@@ -209,7 +209,7 @@ The gap between tiers is widest on the reports. A season report has a baseline p
 
 `work_mem` was the most consequential knob in the study, and its effect ran in opposite directions depending on the tier.
 
-![Season report p95 latency for each attempt on each tier](figures/03-season-report-p95.png)
+![Season report p95 latency for each attempt on each tier](figures/03-season-report-p95.svg)
 
 *Figure 4. Season report p95 latency. The season report sorts and groups millions of rows, so it is the request most sensitive to `work_mem`.*
 
@@ -223,13 +223,13 @@ On **Tier 4**, more memory made the report about 66% *slower*. This is discussed
 
 The temporary file measurements support this reading directly.
 
-![Gigabytes spilled to temporary files per trial for each attempt and tier](figures/06-temp-spill.png)
+![Gigabytes spilled to temporary files per trial for each attempt and tier](figures/06-temp-spill.svg)
 
 *Figure 5. Data written to temporary files per trial. Spilling fell substantially on Tier 1, fell somewhat on Tier 2 and did not change at all on Tiers 3 and 4.*
 
 Because attempts 00, 04 and 02 ran `work_mem` at three different levels, they can also be read as a dose response.
 
-![Season report median latency at three work_mem levels per tier](figures/05-work-mem-dose.png)
+![Season report median latency at three work_mem levels per tier](figures/05-work-mem-dose.svg)
 
 *Figure 6. Season report median latency at the baseline, halfway and maximum `work_mem` values. Attempts 04 and 02 each changed one other knob as well, neither of which showed a measurable effect of its own.*
 
@@ -239,7 +239,7 @@ The four panels show four different relationships: diminishing returns on Tier 1
 
 This was one of the knobs I expected to do nothing and the one that produced the cleanest result in the study.
 
-![Sales report p95 latency for each attempt on each tier](figures/04-sales-report-p95.png)
+![Sales report p95 latency for each attempt on each tier](figures/04-sales-report-p95.svg)
 
 *Figure 7. Sales report p95 latency. On Tier 2, the report is fast in exactly the three attempts that lowered `random_page_cost` (01, 03 and 05) and slow in the three that did not (00, 02 and 04).*
 
@@ -295,7 +295,7 @@ Writing predictions in advance made it possible to tell the difference between u
 
 One result is not captured by any single latency number. At baseline, Tier 1 was unstable: two trials completed normally and the third collapsed, with 3,214 requests timing out, 3,341 dropped and 45 errors.
 
-![Overall p95 latency for every individual Tier 1 trial](figures/08-tier1-trials.png)
+![Overall p95 latency for every individual Tier 1 trial](figures/08-tier1-trials.svg)
 
 *Figure 8. Every Tier 1 trial. The vertical axis is logarithmic. Trial 2 uses the heaviest of the three request schedules and is the slowest trial in every configuration.*
 
@@ -305,7 +305,7 @@ None of the 15 tuned trials on Tier 1 collapsed. There were no timeouts or dropp
 
 Figure 9 brings the full study together. Each cell is the change in p95 latency for one type of request under one attempt, relative to that tier's own baseline.
 
-![Heatmaps of percent change in p95 latency by tier, attempt and request type](figures/07-change-from-baseline.png)
+![Heatmaps of percent change in p95 latency by tier, attempt and request type](figures/07-change-from-baseline.svg)
 
 *Figure 9. Change in p95 latency from each tier's baseline, using the median of three trials. Blue is faster and red is slower. Tier 1 percentages are measured against a baseline median that includes a collapsed trial and likely overstate the improvement.*
 

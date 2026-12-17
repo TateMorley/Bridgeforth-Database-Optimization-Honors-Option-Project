@@ -72,7 +72,7 @@ def main():
                    ylabel=f"{txn} p95 latency (ms)", yscale="log", title=f"{load} load, {dur:g} s trials")
             ax.legend()
             fig.tight_layout()
-            fig.savefig(OUT / f"{name}-{load}-{dur:g}s.png", dpi=150)
+            fig.savefig(OUT / f"{name}-{load}-{dur:g}s.svg")
             plt.close(fig)
     print(f"wrote {OUT / 'results.csv'} and charts")
 

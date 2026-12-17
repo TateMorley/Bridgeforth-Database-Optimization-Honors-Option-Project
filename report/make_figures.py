@@ -6,7 +6,7 @@
 Under the hood: every benchmark configuration has a results/tiers/<name>/summary.json (the median
 across its 3 trials) and one summary.json per trial. This script loads those files into two
 dictionaries keyed by (tier, attempt), then each fig_* function pulls out the numbers it needs and
-draws one PNG into report/figures/ with matplotlib. Nothing is typed in by hand, so rerunning the
+draws one SVG into report/figures/ with matplotlib. Nothing is typed in by hand, so rerunning the
 script after new benchmark runs updates the figures. It only reads results; it changes no data.
 """
 import glob
@@ -48,7 +48,7 @@ def lat(t, a, txn, p="p95"):
 
 
 def save(fig, name):
-    fig.savefig(OUT / name, dpi=160, bbox_inches="tight")
+    fig.savefig(OUT / name, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -65,7 +65,7 @@ def fig_mix():
     for i, v in enumerate(vals):
         ax.text(v + .4, i, f"{v:.2g}%" if v < 1 else f"{v:.1f}%", va="center", fontsize=9)
     ax.set(xlabel="share of all requests (%)", xlim=(0, 47), title="Simulated game day workload mix")
-    save(fig, "01-workload-mix.png")
+    save(fig, "01-workload-mix.svg")
 
 
 def fig_baseline():
@@ -82,7 +82,7 @@ def fig_baseline():
     ax.grid(axis="x", color="#ededed")
     ax.set(xlabel="baseline p95 latency in ms (log scale)", title="Baseline p95 latency by transaction and tier")
     ax.legend(frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(.45, -.16), ncol=2)
-    save(fig, "02-baseline-by-transaction.png")
+    save(fig, "02-baseline-by-transaction.svg")
 
 
 def small_bars(name, title, value, fmt, unit):
@@ -115,7 +115,7 @@ def fig_work_mem():
                xlim=(pts[t][0] - span * .25, pts[t][-1] + span * .25), xlabel="work_mem (MB)")
     fig.suptitle("Season report median latency at three work_mem levels  (each panel has its own scale)", y=1.0)
     fig.tight_layout()
-    save(fig, "05-work-mem-dose.png")
+    save(fig, "05-work-mem-dose.svg")
 
 
 def fig_heatmap():
@@ -137,7 +137,7 @@ def fig_heatmap():
         ax.tick_params(length=0)
     fig.suptitle("Change in p95 latency relative to each tier's baseline  (blue = faster, red = slower)", y=1.0)
     fig.tight_layout()
-    save(fig, "07-change-from-baseline.png")
+    save(fig, "07-change-from-baseline.svg")
 
 
 def fig_tier1_trials():
@@ -157,19 +157,19 @@ def fig_tier1_trials():
     ax.set(xlabel="attempt (00 = baseline)", ylabel="overall p95 latency in ms (log scale)",
            title="Tier 1: every individual trial")
     ax.legend(frameon=False, ncol=3, loc="upper right")
-    save(fig, "08-tier1-trials.png")
+    save(fig, "08-tier1-trials.svg")
 
 
 fig_mix()
 fig_baseline()
-small_bars("03-season-report-p95.png", "Season report p95 latency by attempt",
+small_bars("03-season-report-p95.svg", "Season report p95 latency by attempt",
            lambda t, a: lat(t, a, "season_report") / 1000, lambda x: f"{x:.2f}" if x < 3 else f"{x:.1f}", "seconds")
-small_bars("04-sales-report-p95.png", "Sales report p95 latency by attempt",
+small_bars("04-sales-report-p95.svg", "Sales report p95 latency by attempt",
            lambda t, a: lat(t, a, "sales_report"), lambda x: f"{x:,.0f}", "ms")
 fig_work_mem()
-small_bars("06-temp-spill.png", "Data spilled to temporary files per trial (median of 3 trials)",
+small_bars("06-temp-spill.svg", "Data spilled to temporary files per trial (median of 3 trials)",
            lambda t, a: statistics.median(x["db_delta"]["temp_bytes"] / 2**30 for x in trials[t, a]),
            lambda x: f"{x:.2f}", "GB")
 fig_heatmap()
 fig_tier1_trials()
-print("wrote", len(list(OUT.glob("*.png"))), "figures to", OUT)
+print("wrote", len(list(OUT.glob("*.svg"))), "figures to", OUT)
