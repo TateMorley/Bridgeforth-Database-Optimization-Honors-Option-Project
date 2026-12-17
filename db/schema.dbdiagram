@@ -1,0 +1,302 @@
+{
+  "version": "4.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "games",
+        "schemaName": "public",
+        "x": 16,
+        "y": 664
+      },
+      {
+        "name": "stands",
+        "schemaName": "public",
+        "x": 16,
+        "y": 16
+      },
+      {
+        "name": "menu_items",
+        "schemaName": "public",
+        "x": 16,
+        "y": 248
+      },
+      {
+        "name": "stand_menu",
+        "schemaName": "public",
+        "x": 568,
+        "y": 16
+      },
+      {
+        "name": "ingredients",
+        "schemaName": "public",
+        "x": 16,
+        "y": 488
+      },
+      {
+        "name": "recipes",
+        "schemaName": "public",
+        "x": 568,
+        "y": 504
+      },
+      {
+        "name": "customers",
+        "schemaName": "public",
+        "x": 16,
+        "y": 872
+      },
+      {
+        "name": "stand_inventory_raw",
+        "schemaName": "public",
+        "x": 568,
+        "y": 328
+      },
+      {
+        "name": "stand_inventory_finished",
+        "schemaName": "public",
+        "x": 568,
+        "y": 152
+      },
+      {
+        "name": "orders",
+        "schemaName": "public",
+        "x": 568,
+        "y": 680
+      },
+      {
+        "name": "order_items",
+        "schemaName": "public",
+        "x": 1112,
+        "y": 16
+      },
+      {
+        "name": "order_status_history",
+        "schemaName": "public",
+        "x": 1112,
+        "y": 248
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "stand_id"
+        ],
+        "firstTableName": "stands",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "stand_id"
+        ],
+        "secondTableName": "stand_menu",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "item_id"
+        ],
+        "firstTableName": "menu_items",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "item_id"
+        ],
+        "secondTableName": "stand_menu",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "item_id"
+        ],
+        "firstTableName": "menu_items",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "item_id"
+        ],
+        "secondTableName": "recipes",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ingredient_id"
+        ],
+        "firstTableName": "ingredients",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ingredient_id"
+        ],
+        "secondTableName": "recipes",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "stand_id"
+        ],
+        "firstTableName": "stands",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "stand_id"
+        ],
+        "secondTableName": "stand_inventory_raw",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ingredient_id"
+        ],
+        "firstTableName": "ingredients",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ingredient_id"
+        ],
+        "secondTableName": "stand_inventory_raw",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "stand_id"
+        ],
+        "firstTableName": "stands",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "stand_id"
+        ],
+        "secondTableName": "stand_inventory_finished",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "item_id"
+        ],
+        "firstTableName": "menu_items",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "item_id"
+        ],
+        "secondTableName": "stand_inventory_finished",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "game_id"
+        ],
+        "firstTableName": "games",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "game_id"
+        ],
+        "secondTableName": "orders",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "stand_id"
+        ],
+        "firstTableName": "stands",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "stand_id"
+        ],
+        "secondTableName": "orders",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "customer_id"
+        ],
+        "firstTableName": "customers",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "customer_id"
+        ],
+        "secondTableName": "orders",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "order_id"
+        ],
+        "firstTableName": "orders",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "order_id"
+        ],
+        "secondTableName": "order_items",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "item_id"
+        ],
+        "firstTableName": "menu_items",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "item_id"
+        ],
+        "secondTableName": "order_items",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "order_id"
+        ],
+        "firstTableName": "orders",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "order_id"
+        ],
+        "secondTableName": "order_status_history",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

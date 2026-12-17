@@ -4,7 +4,7 @@
 //
 // Baseline indexing is deliberately lean: only primary keys and UNIQUE columns are indexed.
 // Foreign key columns have NO index (Postgres does not create them automatically).
-// Index selection is tuning experiment #1.
+// The tier study tunes server settings only and leaves this indexing unchanged.
 
 Project concessions {
   database_type: 'PostgreSQL'
@@ -139,7 +139,7 @@ Table orders [headercolor: #1D4ED8] {
     CHECK mobile_has_customer: a mobile order must have a customer_id, a walk-up must not.
     Triggers: orders_status_transition (BEFORE UPDATE OF status) rejects illegal transitions
     and sets updated_at. orders_status_history_ins / _upd (AFTER) write order_status_history.
-    ~1.0M rows at full scale.
+    ~2.0M rows at scale 2.0, the size used in the tier study.
   '''
 }
 
@@ -153,7 +153,7 @@ Table order_items [headercolor: #1D4ED8] {
   indexes {
     (order_id, line_no) [pk]
   }
-  Note: 'One row per line of an order. ~2.5M rows at full scale (about 2.5 lines per order).'
+  Note: 'One row per line of an order. ~5.0M rows at scale 2.0 (about 2.5 lines per order).'
 }
 
 Table order_status_history [headercolor: #1D4ED8] {
@@ -162,5 +162,5 @@ Table order_status_history [headercolor: #1D4ED8] {
   status     order_status [not null]
   changed_at timestamptz [not null, default: `now()`]
 
-  Note: 'Audit trail written by triggers (and by the data generator for bulk loads). ~4.0M rows at full scale.'
+  Note: 'Audit trail written by triggers (and by the data generator for bulk loads). ~8.0M rows at scale 2.0.'
 }
